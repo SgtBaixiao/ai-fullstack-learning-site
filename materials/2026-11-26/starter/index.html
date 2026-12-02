@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>保留修改前的状态 · 对象更新练习</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="state.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">11月26日 · JavaScript对象练习</p>
+      <h1>这次修改，保住了旧状态吗？</h1>
+      <p>标记一篇文章后，对照修改前的列表和当前列表。浅复制缺口与恢复操作留作练习。</p>
+    </header>
+    <div class="toolbar">
+      <button type="button" id="undo" disabled>撤销上一次修改</button>
+      <button type="button" id="reset">重置示例</button>
+      <span>只保留一步历史；刷新会重置虚构数据</span>
+    </div>
+    <p id="notice" class="notice" role="status" aria-live="polite">尚未修改。</p>
+    <div class="panels">
+      <section aria-labelledby="before-title">
+        <h2 id="before-title">修改前</h2>
+        <p id="before-summary" class="summary">尚无历史</p>
+        <ul id="before-list"></ul>
+      </section>
+      <section aria-labelledby="current-title">
+        <h2 id="current-title">当前</h2>
+        <p id="current-summary" class="summary"></p>
+        <ul id="current-list"></ul>
+      </section>
+    </div>
+    <details>
+      <summary>查看上次更新的对象关系</summary>
+      <pre id="identity">尚无更新。</pre>
+    </details>
+    <p class="footer">页面手动调用render更新DOM。本例不使用框架、网络、持久化或真实模型。</p>
+  </main>
+</body>
+</html>

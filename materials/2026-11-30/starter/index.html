@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阅读目录状态练习</title>
+<style>
+  body { max-width: 38rem; margin: 3rem auto; padding: 1rem; font: 1rem/1.6 system-ui; }
+  button { padding: .65rem; margin: .25rem; font: inherit; }
+</style>
+<main>
+  <h1>阅读目录</h1>
+  <button type="button" data-case="ok">模拟成功</button>
+  <button type="button" data-case="empty">模拟空结果</button>
+  <button type="button" data-case="fail">模拟 HTTP 503</button>
+  <p id="status" role="status">选择一种响应开始。</p>
+  <ul id="results" aria-label="阅读条目"></ul>
+</main>
+<script src="state.js"></script>
+<script src="app.js"></script>
+</html>

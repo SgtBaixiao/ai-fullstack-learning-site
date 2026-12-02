@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阅读目录 · 数据与事件练习</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="state.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">JavaScript · 2026年11月21日课程</p>
+    <h1>今天想读哪一篇？</h1>
+    <p class="intro">操作虚构阅读目录，观察数据怎样改变页面。</p>
+    <p id="summary" role="status" aria-live="polite"></p>
+    <div class="controls">
+      <label><input id="unread-only" type="checkbox">只看未读</label>
+      <button id="reset" type="button">重置练习数据</button>
+    </div>
+    <ul id="reading-list" aria-label="阅读目录"></ul>
+    <p id="empty" hidden>没有未读文章了。取消筛选可以查看全部文章。</p>
+    <aside>数据只存在当前页面内存中，刷新会重置。未读筛选留作练习，初始切换后列表仍显示全部。</aside>
+  </main>
+</body>
+</html>

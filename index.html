@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="每天一个明确主题，读懂代码、完成练习，逐步独立设计和交付软件。">
+  <title>学习空间 · AI 全栈工程师</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="content.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到学习内容</a>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <aside class="sidebar" id="sidebar" aria-label="学习导航">
+    <div class="sidebar-top">
+      <a class="brand" href="#home" aria-label="学习空间首页"><span class="brand-symbol">L<span>·</span></span><span>学习空间</span></a>
+      <button class="icon-button close-sidebar" id="close-sidebar" aria-label="收起导航"></button>
+    </div>
+    <a href="#lesson/latest" class="new-session" id="start-session"></a>
+    <nav id="primary-nav" aria-label="主要页面"></nav>
+    <div class="sidebar-label">最近的课程</div>
+    <nav id="recent-courses" class="recent-courses" aria-label="最近的课程"></nav>
+    <div class="sidebar-label upcoming-label">接下来</div>
+    <div id="upcoming-sidebar"></div>
+    <div class="sidebar-bottom">
+      <div class="sidebar-stage"><span class="tiny-dot"></span><span id="stage-label">起点诊断</span><span>阶段 01</span></div>
+      <button class="profile" id="profile-button"><span class="avatar">我</span><span><strong>我的学习计划</strong><small>每天 60–120 分钟</small></span><span class="profile-arrow">↗</span></button>
+    </div>
+  </aside>
+  <div class="main-shell">
+    <header class="topbar">
+      <div class="topbar-left"><button class="icon-button" id="toggle-sidebar" aria-label="切换导航" aria-expanded="true"></button><span class="workspace-name">AI 全栈工程师</span><span class="topbar-divider">/</span><span id="page-label">今日学习</span></div>
+      <div class="topbar-right"><span class="connection" id="connection"><span></span>本地学习空间</span><button class="icon-button" id="search-button" aria-label="搜索课程"></button><button class="icon-button" id="theme-button" aria-label="切换深色模式"></button></div>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <footer class="footer">每次学懂一点，再用作品证明。<span>课程会根据你的反馈调整。</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="search-dialog" aria-label="搜索课程">
+    <div class="search-header"><label class="sr-only" for="search-input">课程关键词</label><input id="search-input" type="search" placeholder="搜索主题、知识点或日期…" autocomplete="off"><button class="icon-button" id="close-search" aria-label="关闭搜索"></button></div>
+    <div id="search-results" class="search-results"></div>
+    <div class="search-hint">输入关键词查找课程与计划<span>Esc 关闭</span></div>
+  </dialog>
+  <noscript><p class="noscript">请启用 JavaScript 阅读课程，或打开 materials 目录中的原始课程文件。</p></noscript>
+</body>
+</html>

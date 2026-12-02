@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阅读API · 请求与响应练习</title>
+  <script src="/app.js" defer></script>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.7 system-ui, sans-serif; background: #f7f8fa; color: #20242a; }
+    main { max-width: 780px; padding: 0 20px; margin: 48px auto; }
+    h1 { font-size: clamp(26px, 4vw, 34px); }
+    form { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    input, button { font: inherit; border: 1px solid #818b97; border-radius: 8px; padding: 8px 12px; min-height: 44px; }
+    input { width: 100px; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #225da5; outline-offset: 3px; }
+    li { padding: 12px 0; }
+    #status, #request { overflow-wrap: anywhere; }
+    pre { padding: 16px; background: #e9edf3; border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    aside { font-size: 14px; }
+    @media(prefers-color-scheme: dark) { body { background: #202124; color: #f0f2f5; } pre { background: #2b3038; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p>HTTP · 2026年11月22日课程</p>
+    <h1>按每篇耗时查询阅读目录</h1>
+    <form id="query-form">
+      <label for="maximum">每篇最多几分钟？</label>
+      <input id="maximum" type="text" inputmode="numeric" value="15">
+      <button type="submit">发送查询</button>
+    </form>
+    <p id="status" role="status" aria-live="polite">等待请求</p>
+    <p id="request"></p>
+    <ul id="items" aria-label="查询结果"></ul>
+    <p id="empty" hidden>没有符合条件的文章。</p>
+    <h2>收到的JSON</h2>
+    <pre id="payload"></pre>
+    <aside>虚构只读数据。整数范围校验留作独立练习；不写回真实学习记录。先从此服务器的首页打开，再发请求。</aside>
+  </main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阅读任务 · 视觉层级实验</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="comparison.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#examples">跳到页面对照</a>
+  <header class="lab-header">
+    <p class="eyebrow">视觉练习 / 2026.11.19</p>
+    <h1>同一份内容，怎样安排阅读顺序？</h1>
+    <p>两页使用相同信息。先观察，再切换灰度、空状态，最后修改你自己的排版。</p>
+    <div class="controls">
+      <label><input type="checkbox" id="gray"> 灰度观察</label>
+      <label><input type="checkbox" id="empty"> 空状态</label>
+    </div>
+  </header>
+  <main id="examples" tabindex="-1" class="comparison">
+    <section class="example" aria-labelledby="label-a">
+      <h2 id="label-a" class="example-label">A / 相近的强调</h2>
+      <div class="screen flat" data-screen="a">
+        <header class="brand"><span class="brand-mark" aria-hidden="true">R</span><span>阅读室</span><span class="brand-note">每天留一点时间</span></header>
+        <nav class="tabs" aria-label="A 页面导航"><a href="#a-title" aria-current="page">今日任务</a><a href="#a-readings">阅读目录</a><a href="#a-review">学习记录</a></nav>
+        <section class="hero" aria-labelledby="a-title"><p class="kicker">11 月 19 日 · 视觉设计</p><h3 id="a-title" class="task-title">页面信息与视觉层级</h3><p class="description">观察一张海报，画出阅读任务页面，再解释你的选择。</p><div class="task-meta"><span>核心任务 60 分钟</span><span>可选练习 60 分钟</span></div><div class="actions"><a class="primary" href="#a-readings">开始核心任务</a><a class="secondary" href="#a-review">查看学习记录</a></div></section>
+        <section class="readings" aria-labelledby="a-readings"><h3 class="section-heading" id="a-readings">开始前读什么</h3><div class="reading-list"><article><div><h4 class="item-heading">设计参考：Musica Viva</h4><p>观察几何形、文字方向和留白。</p></div><span>未读 · 10 分钟</span></article><article><div><h4 class="item-heading">页面结构与标题</h4><p>对照标题关系，检查内容分组。</p></div><span>已读 · 8 分钟</span></article></div><div class="empty-state" hidden><h4 class="item-heading">还没有参考资料</h4><p>先添加一份参考，再开始页面分析。</p><a href="#a-review">查看添加资料说明</a></div></section>
+        <section class="review" aria-labelledby="a-review"><h3 class="section-heading" id="a-review">学习记录</h3><p>课程已提供；完成情况待你反馈。</p><p class="demo-note">教学排版示例：链接只跳到本页区域，空状态切换不修改真实记录。</p></section>
+      </div>
+    </section>
+    <section class="example" aria-labelledby="label-b">
+      <h2 id="label-b" class="example-label">B / 按任务组织</h2>
+      <div class="screen hierarchy" data-screen="b">
+        <header class="brand"><span class="brand-mark" aria-hidden="true">R</span><span>阅读室</span><span class="brand-note">每天留一点时间</span></header>
+        <nav class="tabs" aria-label="B 页面导航"><a href="#b-title" aria-current="page">今日任务</a><a href="#b-readings">阅读目录</a><a href="#b-review">学习记录</a></nav>
+        <section class="hero" aria-labelledby="b-title"><p class="kicker">11 月 19 日 · 视觉设计</p><h3 id="b-title" class="task-title">页面信息与视觉层级</h3><p class="description">观察一张海报，画出阅读任务页面，再解释你的选择。</p><div class="task-meta"><span>核心任务 60 分钟</span><span>可选练习 60 分钟</span></div><div class="actions"><a class="primary" href="#b-readings">开始核心任务</a><a class="secondary" href="#b-review">查看学习记录</a></div></section>
+        <section class="readings" aria-labelledby="b-readings"><h3 class="section-heading" id="b-readings">开始前读什么</h3><div class="reading-list"><article><div><h4 class="item-heading">设计参考：Musica Viva</h4><p>观察几何形、文字方向和留白。</p></div><span>未读 · 10 分钟</span></article><article><div><h4 class="item-heading">页面结构与标题</h4><p>对照标题关系，检查内容分组。</p></div><span>已读 · 8 分钟</span></article></div><div class="empty-state" hidden><h4 class="item-heading">还没有参考资料</h4><p>先添加一份参考，再开始页面分析。</p><a href="#b-review">查看添加资料说明</a></div></section>
+        <section class="review" aria-labelledby="b-review"><h3 class="section-heading" id="b-review">学习记录</h3><p>课程已提供；完成情况待你反馈。</p><p class="demo-note">教学排版示例：链接只跳到本页区域，空状态切换不修改真实记录。</p></section>
+      </div>
+    </section>
+  </main>
+  <footer class="lab-footer">A 是教学对照，B 是可讨论的参考。你可以采用不同风格，只需解释信息顺序与任务关系。</footer>
+</body>
+</html>

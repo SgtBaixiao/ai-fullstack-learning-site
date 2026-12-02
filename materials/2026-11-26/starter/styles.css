@@ -1,0 +1,27 @@
+:root {color-scheme: light dark; --bg: #fafaf9; --text: #262626; --muted: #62666c; --surface: #fff; --line: #dddfe2; --soft: #f1f3f5;}
+* {box-sizing: border-box;}
+body {margin: 0; background: var(--bg); color: var(--text); font: 15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;}
+main {max-width: 1120px; padding: 42px 28px; margin: auto;}
+h1 {font-size: clamp(25px, 4vw, 36px); line-height: 1.4; margin: 10px 0 14px;}
+h2 {font-size: 20px; margin: 0 0 8px;}
+h3 {font-size: 16px; margin: 0; overflow-wrap: anywhere;}
+p {margin: 0 0 14px;}
+.eyebrow,.summary,.footer,.toolbar span {color: var(--muted); font-size: 13px;}
+.toolbar {display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 25px 0 16px;}
+button {font: inherit; color: var(--text); padding: 10px 14px; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer;}
+button:hover {background: var(--soft);}
+button:disabled {opacity: .45; cursor: not-allowed;}
+button:focus-visible,summary:focus-visible {outline: 2px solid #506ea4; outline-offset: 3px;}
+.notice {padding: 13px 16px; border-radius: 10px; background: var(--soft); overflow-wrap: anywhere;}
+.panels {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; margin: 24px 0;}
+section {padding: 22px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); min-width: 0;}
+ul {list-style: none; margin: 0; padding: 0;}
+li {display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 0; border-top: 1px solid var(--line);}
+li div {min-width: 0;}
+li p {font-size: 13px; color: var(--muted); margin: 5px 0 0;}
+li button {flex-shrink: 0; font-size: 13px;}
+details {padding: 15px 18px; border: 1px solid var(--line); border-radius: 12px; margin: 22px 0;}
+summary {cursor: pointer;}
+pre {overflow: auto; font: 13px/1.7 ui-monospace,SFMono-Regular,monospace;}
+@media (max-width: 700px) {main {padding: 24px 16px;} .panels {grid-template-columns: 1fr;} section {padding: 18px;} li {flex-wrap: wrap;}}
+@media (prefers-color-scheme: dark) {:root {--bg: #202123; --text: #ededed; --muted: #adb2ba; --surface: #27282a; --line: #44474c; --soft: #303337;}}
