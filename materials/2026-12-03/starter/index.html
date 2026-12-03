@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阅读目录 · JSON 练习</title>
+<style>
+  :root { color-scheme: light dark; font: 1rem/1.55 system-ui, sans-serif; }
+  body { max-width: 42rem; margin: 2rem auto; padding-inline: 1rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  button { min-height: 44px; font: inherit; }
+  #summary { font-weight: 650; }
+</style>
+<main>
+  <h1>阅读目录</h1>
+  <p>切换响应样本，比较状态栏和条目列表。页面只读取随练习附带的样本。</p>
+  <div class="actions">
+    <button type="button" data-fixture="catalog.json">正常目录</button>
+    <button type="button" data-fixture="empty.json">合法空目录</button>
+    <button type="button" data-fixture="missing.json">缺字段</button>
+  </div>
+  <p id="summary" role="status">等待读取</p>
+  <ul id="rows"></ul>
+</main>
+<script type="module" src="./app.mjs"></script>
+</html>

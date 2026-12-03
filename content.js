@@ -1,6 +1,6 @@
 window.LEARNING_DATA = {
-  "today": "2026-12-02",
-  "updated": "2026-12-02",
+  "today": "2026-12-03",
+  "updated": "2026-12-03",
   "stage": "课程归档",
   "courses": [
     {
@@ -2771,6 +2771,160 @@ window.LEARNING_DATA = {
       ],
       "markdown_url": "materials/2026-12-02/lesson.md",
       "download_url": "materials/2026-12-02-exercise.zip"
+    },
+    {
+      "date": "2026-12-03",
+      "topic": "前端如何读一份 JSON 响应",
+      "track": "全栈工程",
+      "summary": "从固定目录响应追踪 HTTP、JSON 解析与字段校验，用三个样本区分缺字段和合法的零。",
+      "deliverable": "样本预测、定位证据、校验改动、八项检查和一组新输入",
+      "core": 60,
+      "optional": 60,
+      "exercises": [
+        "预测三份样本的两个数字和页面文案",
+        "用 Network 和 IDE 定位缺字段被当成零的位置",
+        "补齐计数校验并运行八项检查",
+        "切换三个样本，核对错误和空列表能否区分",
+        "自造输入，先预测再用断言验证"
+      ],
+      "provided": true,
+      "delivered_on": "2026-12-03",
+      "preview_files": [
+        "index.html"
+      ],
+      "preview_label": "打开交互示例",
+      "materials_intro": "先打开交互示例，比较三个响应。下载练习包，在 starter 目录启动静态服务器后可以边改边看。",
+      "materials_note": "Node.js 22 或更新版本可运行检查。起始版 8 项检查中 5 项通过、3 项预期失败；临时参考改动 8 项通过。",
+      "file_descriptions": {
+        "index.html": "含三个样本按钮的练习页面",
+        "app.mjs": "事件与页面显示",
+        "view-model.mjs": "HTTP、解析与待补齐的计数校验",
+        "check_exercise.mjs": "八项规则与失败分支检查",
+        "catalog.json": "三篇匹配，展示两篇",
+        "empty.json": "合法的零条匹配",
+        "missing.json": "遗漏必填计数",
+        "worksheet.md": "记录样本、定位与自造断言"
+      },
+      "learner_completed": null,
+      "passed_review": null,
+      "sections": [
+        {
+          "title": "课程导读",
+          "html": "<p>2026 年 12 月 3 日 · 起点诊断：代码与数据基础 · 全栈工程 · 核心 60 分钟，可选 60 分钟。</p>",
+          "text": "\n2026 年 12 月 3 日 · 起点诊断：代码与数据基础 · 全栈工程 · 核心 60 分钟，可选 60 分钟。\n",
+          "id": "section-0"
+        },
+        {
+          "title": "先预测页面会显示什么",
+          "html": "<p>阅读目录要回答两个问题：总共有几篇符合条件？这一屏列出了几篇？正常样本有 3 篇匹配，但只返回 2 篇。请先写下你的预测：如果服务器只返回一个空列表，没告诉你匹配总数，页面有足够的依据写「0 条」吗？</p>\n<p>上一课从命令行追踪筛选结果和两个计数。这一课换到浏览器，追踪同样的信息从 HTTP 响应到页面的过程。只要能读 JavaScript 的对象、数组和函数，就可以用自带样本开始。第一次见到 <code>await</code> 时，先把它读作「这里等结果回来，再继续下一行」。下一课会转到另一条线，用平方误差比较常数预测。</p>\n<p>学完后，你要能说出两个数字各从哪个字段来，定位一次「错误地显示零」的原因，并用合法空结果和无效响应证明修改有效。</p>",
+          "text": "\n阅读目录要回答两个问题：总共有几篇符合条件？这一屏列出了几篇？正常样本有 3 篇匹配，但只返回 2 篇。请先写下你的预测：如果服务器只返回一个空列表，没告诉你匹配总数，页面有足够的依据写「0 条」吗？\n\n上一课从命令行追踪筛选结果和两个计数。这一课换到浏览器，追踪同样的信息从 HTTP 响应到页面的过程。只要能读 JavaScript 的对象、数组和函数，就可以用自带样本开始。第一次见到 `await` 时，先把它读作「这里等结果回来，再继续下一行」。下一课会转到另一条线，用平方误差比较常数预测。\n\n学完后，你要能说出两个数字各从哪个字段来，定位一次「错误地显示零」的原因，并用合法空结果和无效响应证明修改有效。\n",
+          "id": "section-1"
+        },
+        {
+          "title": "从响应到页面，先过三道检查",
+          "html": "<p>浏览器请求成功收到响应，只代表它拿到了一个 HTTP 响应。服务器即使返回 404，<code>fetch()</code> 通常也会给你一个 <code>Response</code>；程序需要检查 <code>response.ok</code>，它只在状态码为 200–299 时为真。确认状态后再读正文，能把「服务器没找到资源」和「正文格式有问题」区分开。</p>\n<p><code>await response.json()</code> 解析正文。一个正文可以是合法 JSON，却无法回答页面的问题。比如 <code>{&quot;items&quot;:[]}</code> 能被解析成对象，但没有匹配总数。第三道检查才问业务数据够不够：必填字段是否齐全，类型和取值是否符合约定。</p>\n<figure class=\"flow-figure\"><div class=\"flow-nodes\"><div class=\"flow-node\">app.mjs 页面入口</div><div class=\"flow-edge\"><small>选择样本路径</small><span aria-hidden=\"true\">→</span></div><div class=\"flow-node\">readCatalog 请求与解析</div></div><div class=\"flow-nodes\"><div class=\"flow-node\">readCatalog 请求与解析</div><div class=\"flow-edge\"><small>成功状态下解析出的值</small><span aria-hidden=\"true\">→</span></div><div class=\"flow-node\">toViewModel 字段校验与映射</div></div><div class=\"flow-nodes\"><div class=\"flow-node\">toViewModel 字段校验与映射</div><div class=\"flow-edge\"><small>返回：计数与条目交回页面</small><span aria-hidden=\"true\">→</span></div><div class=\"flow-node\">app.mjs 页面入口</div></div><figcaption>每行表示一条独立关系，箭头方向与源码一致。</figcaption><details><summary>查看图的源码</summary><pre><code>flowchart LR\n    A[app.mjs 页面入口] --&gt;|选择样本路径| B[readCatalog 请求与解析]\n    B --&gt;|成功状态下解析出的值| C[toViewModel 字段校验与映射]\n    C -.-&gt;|计数与条目交回页面| A</code></pre></details></figure>\n<p><code>readCatalog</code> 知道怎样读 HTTP；<code>toViewModel</code> 知道怎样解读目录字段。页面拿到整理好的数据后再改动 DOM，也就是浏览器中的页面节点。这让你可以在 Node.js 里直接给 <code>toViewModel</code> 喂对象，检查业务规则时不用启动页面。</p>",
+          "text": "\n浏览器请求成功收到响应，只代表它拿到了一个 HTTP 响应。服务器即使返回 404，`fetch()` 通常也会给你一个 `Response`；程序需要检查 `response.ok`，它只在状态码为 200–299 时为真。确认状态后再读正文，能把「服务器没找到资源」和「正文格式有问题」区分开。\n\n`await response.json()` 解析正文。一个正文可以是合法 JSON，却无法回答页面的问题。比如 `{\"items\":[]}` 能被解析成对象，但没有匹配总数。第三道检查才问业务数据够不够：必填字段是否齐全，类型和取值是否符合约定。\n\n```mermaid\nflowchart LR\n    A[app.mjs 页面入口] -->|选择样本路径| B[readCatalog 请求与解析]\n    B -->|成功状态下解析出的值| C[toViewModel 字段校验与映射]\n    C -.->|计数与条目交回页面| A\n```\n\n`readCatalog` 知道怎样读 HTTP；`toViewModel` 知道怎样解读目录字段。页面拿到整理好的数据后再改动 DOM，也就是浏览器中的页面节点。这让你可以在 Node.js 里直接给 `toViewModel` 喂对象，检查业务规则时不用启动页面。\n",
+          "id": "section-2"
+        },
+        {
+          "title": "三份样本代表三种含义",
+          "html": "<p>这里的接口约定是：<code>matchCount</code> 为必填的非负整数，表示所有匹配条目的数量，且不能小于这一批返回的条目数。<code>items</code> 必须是数组，每项有字符串标题和正整数分钟数。页面的 <code>shown</code> 直接取数组长度。</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table><thead><tr><th scope=\"col\">样本</th><th scope=\"col\"><code>matchCount</code></th><th scope=\"col\"><code>items.length</code></th><th scope=\"col\">应显示什么</th></tr></thead><tbody><tr><td><code>catalog.json</code></td><td><code>3</code></td><td><code>2</code></td><td>共 3 条匹配，此处显示 2 条</td></tr><tr><td><code>empty.json</code></td><td><code>0</code></td><td><code>0</code></td><td>没有符合条件的条目（0 条）</td></tr><tr><td><code>missing.json</code></td><td>缺失</td><td><code>0</code></td><td>无法显示目录，指出缺少有效计数</td></tr></tbody></table></div>\n<p><code>payload.matchCount ?? 0</code> 会保留显式的 <code>0</code>，也会在字段缺失或值为 <code>null</code> 时取 <code>0</code>。这个默认值适合允许省略的字段，但这里会掩盖违约。把它改成 <code>|| 0</code> 仍然会掩盖缺失；把 <code>items.length</code> 当作总数，又会把正常样本的 3 条误报为 2 条。</p>",
+          "text": "\n这里的接口约定是：`matchCount` 为必填的非负整数，表示所有匹配条目的数量，且不能小于这一批返回的条目数。`items` 必须是数组，每项有字符串标题和正整数分钟数。页面的 `shown` 直接取数组长度。\n\n| 样本 | `matchCount` | `items.length` | 应显示什么 |\n| --- | --- | --- | --- |\n| `catalog.json` | `3` | `2` | 共 3 条匹配，此处显示 2 条 |\n| `empty.json` | `0` | `0` | 没有符合条件的条目（0 条） |\n| `missing.json` | 缺失 | `0` | 无法显示目录，指出缺少有效计数 |\n\n`payload.matchCount ?? 0` 会保留显式的 `0`，也会在字段缺失或值为 `null` 时取 `0`。这个默认值适合允许省略的字段，但这里会掩盖违约。把它改成 `|| 0` 仍然会掩盖缺失；把 `items.length` 当作总数，又会把正常样本的 3 条误报为 2 条。\n",
+          "id": "section-3"
+        },
+        {
+          "title": "跑起示例，找出错误在哪一层",
+          "html": "<p>到「材料」打开交互示例，依次点三个样本。也可以下载练习包后解压，在 <code>starter</code> 目录用 Python 3 启动静态服务器，再打开浏览器地址。直接双击 HTML 可能遇到浏览器对本地模块和请求的限制。</p>\n<div class=\"code-block\"><div class=\"code-bar\"><span>bash</span><button class=\"copy-code\" type=\"button\">复制代码</button></div><pre><code>python3 -m http.server 8803 --bind 127.0.0.1</code></pre></div>\n<p>从 <a href=\"http://127.0.0.1:8803/\" target=\"_blank\" rel=\"noopener noreferrer\">本机示例</a> 打开。若端口已占用，换一个端口，浏览器地址也要跟着换。修改本地文件后刷新本机页面；线上示例始终展示起始版本。</p>\n<p>点「缺字段」时，起始版也显示「没有符合条件的条目（0 条）」。在浏览器开发者工具的 Network 面板找 <code>missing.json</code>，确认状态是 200、正文是 <code>{&quot;items&quot;:[]}</code>。这已足够把排查范围缩到解析之后。接着用 IDE 找 <code>readCatalog</code> 的调用，再跳到 <code>toViewModel</code>，记录原始字段值和映射结果。用下面的命令可以复查同一个问题；需要 Node.js 22 或更新版本。</p>\n<div class=\"code-block\"><div class=\"code-bar\"><span>bash</span><button class=\"copy-code\" type=\"button\">复制代码</button></div><pre><code>node --test check_exercise.mjs</code></pre></div>\n<p>起始版 8 项检查中 5 项通过，3 项预期失败。失败分别对应缺字段、无效计数、总数小于本次返回数。测试里的 404 和无效 JSON 来自可控的替身响应，帮助你确认这两个分支不会和字段问题混在一起。</p>",
+          "text": "\n到「材料」打开交互示例，依次点三个样本。也可以下载练习包后解压，在 `starter` 目录用 Python 3 启动静态服务器，再打开浏览器地址。直接双击 HTML 可能遇到浏览器对本地模块和请求的限制。\n\n```bash\npython3 -m http.server 8803 --bind 127.0.0.1\n```\n\n从 [本机示例](http://127.0.0.1:8803/) 打开。若端口已占用，换一个端口，浏览器地址也要跟着换。修改本地文件后刷新本机页面；线上示例始终展示起始版本。\n\n点「缺字段」时，起始版也显示「没有符合条件的条目（0 条）」。在浏览器开发者工具的 Network 面板找 `missing.json`，确认状态是 200、正文是 `{\"items\":[]}`。这已足够把排查范围缩到解析之后。接着用 IDE 找 `readCatalog` 的调用，再跳到 `toViewModel`，记录原始字段值和映射结果。用下面的命令可以复查同一个问题；需要 Node.js 22 或更新版本。\n\n```bash\nnode --test check_exercise.mjs\n```\n\n起始版 8 项检查中 5 项通过，3 项预期失败。失败分别对应缺字段、无效计数、总数小于本次返回数。测试里的 404 和无效 JSON 来自可控的替身响应，帮助你确认这两个分支不会和字段问题混在一起。\n",
+          "id": "section-4"
+        },
+        {
+          "title": "独立增加计数校验",
+          "html": "<p>先在 <code>view-model.mjs</code> 补齐规则：缺失、<code>null</code>、字符串、负数、小数和小于条目数的计数都要抛出包含 <code>matchCount</code> 的错误。保留合法的 <code>0</code>，也保留总数大于展示数的情况。只改数据进入页面前的校验，不改样本、测试断言或页面文案来消除失败。</p>\n<p>改完重新跑 8 项检查，再在本机页面依次点击「正常目录」「缺字段」「合法空目录」。第二次要看到字段错误，且上一份目录的条目已清空；第三次要恢复成合法的零结果。最后自行写一组未提供的响应输入，说明原本想排除哪种误判，先预测，再补一条断言验证它。</p>",
+          "text": "\n先在 `view-model.mjs` 补齐规则：缺失、`null`、字符串、负数、小数和小于条目数的计数都要抛出包含 `matchCount` 的错误。保留合法的 `0`，也保留总数大于展示数的情况。只改数据进入页面前的校验，不改样本、测试断言或页面文案来消除失败。\n\n改完重新跑 8 项检查，再在本机页面依次点击「正常目录」「缺字段」「合法空目录」。第二次要看到字段错误，且上一份目录的条目已清空；第三次要恢复成合法的零结果。最后自行写一组未提供的响应输入，说明原本想排除哪种误判，先预测，再补一条断言验证它。\n",
+          "id": "section-5"
+        },
+        {
+          "title": "这 60 分钟怎么分配",
+          "html": "<div class=\"table-scroll\" tabindex=\"0\"><table><thead><tr><th scope=\"col\">用时</th><th scope=\"col\">动作</th><th scope=\"col\">留下的材料</th></tr></thead><tbody><tr><td>10 分钟</td><td>预测三份样本的结果，读清两个计数和三道检查。</td><td>样本预期表</td></tr><tr><td>15 分钟</td><td>用 Network 核对缺字段的响应，在 IDE 追到默认值。</td><td>状态码、原始正文和定位行</td></tr><tr><td>25 分钟</td><td>补校验，重跑检查，再在页面切换三个样本。</td><td>代码差异、测试结果、实际页面文案</td></tr><tr><td>10 分钟</td><td>写一个新输入，预测并跑断言，答下面的问题。</td><td>输入、预期、实际和简短解释</td></tr></tbody></table></div>\n<p>完成标准：8 项检查通过；能从 200 和正文说明为什么应去查映射；能指出修改后的页面怎样区分合法零和无效响应。新输入要能检查一项明确规则，只复述测试数量不算交付。</p>",
+          "text": "\n| 用时 | 动作 | 留下的材料 |\n| --- | --- | --- |\n| 10 分钟 | 预测三份样本的结果，读清两个计数和三道检查。 | 样本预期表 |\n| 15 分钟 | 用 Network 核对缺字段的响应，在 IDE 追到默认值。 | 状态码、原始正文和定位行 |\n| 25 分钟 | 补校验，重跑检查，再在页面切换三个样本。 | 代码差异、测试结果、实际页面文案 |\n| 10 分钟 | 写一个新输入，预测并跑断言，答下面的问题。 | 输入、预期、实际和简短解释 |\n\n完成标准：8 项检查通过；能从 200 和正文说明为什么应去查映射；能指出修改后的页面怎样区分合法零和无效响应。新输入要能检查一项明确规则，只复述测试数量不算交付。\n",
+          "id": "section-6"
+        },
+        {
+          "title": "用三个问题检查理解",
+          "html": "<ol><li>若 <code>matchCount</code> 为 5，<code>items</code> 只有 1 项，页面两个数字分别是多少？为什么不能都取数组长度？</li><li>404 返回合法 JSON、200 返回无效 JSON、200 返回缺字段但合法的 JSON，分别在哪一层失败？你会保留哪条证据？</li><li>若下一版接口明确允许「总数未知」，你会怎样表示并展示？给一个输入和一句页面文案，再解释它如何与数字 <code>0</code> 区分。</li></ol>",
+          "text": "\n1. 若 `matchCount` 为 5，`items` 只有 1 项，页面两个数字分别是多少？为什么不能都取数组长度？\n2. 404 返回合法 JSON、200 返回无效 JSON、200 返回缺字段但合法的 JSON，分别在哪一层失败？你会保留哪条证据？\n3. 若下一版接口明确允许「总数未知」，你会怎样表示并展示？给一个输入和一句页面文案，再解释它如何与数字 `0` 区分。\n",
+          "id": "section-7"
+        },
+        {
+          "title": "有第二小时再做",
+          "html": "<ul><li>25 分钟：用一个不存在的本机样本路径观察 404，再增加一份语法错误的 JSON 样本。分别记录 Network 状态、正文和页面错误；每次从正常样本开始，检查旧列表是否消失。</li><li>35 分钟：复制练习到一份新目录，拟一个允许「总数未知」的字段约定。新增用例检查 <code>null</code>、<code>0</code> 和正数仍可区分，再改页面文案。先写清哪条必填规则变了，避免把所有无效输入都吞成「未知」。</li></ul>",
+          "text": "\n- 25 分钟：用一个不存在的本机样本路径观察 404，再增加一份语法错误的 JSON 样本。分别记录 Network 状态、正文和页面错误；每次从正常样本开始，检查旧列表是否消失。\n- 35 分钟：复制练习到一份新目录，拟一个允许「总数未知」的字段约定。新增用例检查 `null`、`0` 和正数仍可区分，再改页面文案。先写清哪条必填规则变了，避免把所有无效输入都吞成「未知」。\n",
+          "id": "section-8"
+        },
+        {
+          "title": "参考资料",
+          "html": "<ul><li><a href=\"https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch\" target=\"_blank\" rel=\"noopener noreferrer\">MDN：Using the Fetch API</a>。读检查响应状态和读取响应正文两节，找出为什么 <code>fetch()</code> 与 <code>response.json()</code> 可以在不同阶段失败。</li><li><a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse\" target=\"_blank\" rel=\"noopener noreferrer\">MDN：JSON.parse()</a>。读返回值和 <code>SyntaxError</code>，理解解析器验证的是 JSON 语法，目录的字段规则要由程序验证。</li><li><a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isInteger\" target=\"_blank\" rel=\"noopener noreferrer\">MDN：Number.isInteger()</a>。看字符串与小数的示例。它只回答「是不是整数」，非负和总数下限仍是本例的业务规则。</li></ul>",
+          "text": "\n- [MDN：Using the Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)。读检查响应状态和读取响应正文两节，找出为什么 `fetch()` 与 `response.json()` 可以在不同阶段失败。\n- [MDN：JSON.parse()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse)。读返回值和 `SyntaxError`，理解解析器验证的是 JSON 语法，目录的字段规则要由程序验证。\n- [MDN：Number.isInteger()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isInteger)。看字符串与小数的示例。它只回答「是不是整数」，非负和总数下限仍是本例的业务规则。\n",
+          "id": "section-9"
+        },
+        {
+          "title": "示例验证",
+          "html": "<p>起始版和临时参考改动均用 Node.js v24.21.0 检查：起始版 5 项通过、3 项预期失败；参考改动 8 项通过。静态样本用来观察请求和页面现象；这个例子没有接入真实目录接口或分页后端。</p>",
+          "text": "\n起始版和临时参考改动均用 Node.js v24.21.0 检查：起始版 5 项通过、3 项预期失败；参考改动 8 项通过。静态样本用来观察请求和页面现象；这个例子没有接入真实目录接口或分页后端。\n",
+          "id": "section-10"
+        },
+        {
+          "title": "交回哪些证据",
+          "html": "<p>请在课程反馈里放三样东西：修改前的错误和定位行；你的代码差异和修改后的检查结果；一个自造输入及预期、实际结果。再写一句你最不确定的地方。在线版可以导出 Markdown 后发到课程聊天，便于按证据决定下一次复习哪一步。</p>",
+          "text": "\n请在课程反馈里放三样东西：修改前的错误和定位行；你的代码差异和修改后的检查结果；一个自造输入及预期、实际结果。再写一句你最不确定的地方。在线版可以导出 Markdown 后发到课程聊天，便于按证据决定下一次复习哪一步。",
+          "id": "section-11"
+        }
+      ],
+      "files": [
+        {
+          "name": "app.mjs",
+          "href": "materials/2026-12-03/starter/app.mjs",
+          "preview": false
+        },
+        {
+          "name": "catalog.json",
+          "href": "materials/2026-12-03/starter/catalog.json",
+          "preview": false
+        },
+        {
+          "name": "check_exercise.mjs",
+          "href": "materials/2026-12-03/starter/check_exercise.mjs",
+          "preview": false
+        },
+        {
+          "name": "empty.json",
+          "href": "materials/2026-12-03/starter/empty.json",
+          "preview": false
+        },
+        {
+          "name": "index.html",
+          "href": "materials/2026-12-03/starter/index.html",
+          "preview": true
+        },
+        {
+          "name": "missing.json",
+          "href": "materials/2026-12-03/starter/missing.json",
+          "preview": false
+        },
+        {
+          "name": "view-model.mjs",
+          "href": "materials/2026-12-03/starter/view-model.mjs",
+          "preview": false
+        },
+        {
+          "name": "worksheet.md",
+          "href": "materials/2026-12-03/starter/worksheet.md",
+          "preview": false
+        }
+      ],
+      "markdown_url": "materials/2026-12-03/lesson.md",
+      "download_url": "materials/2026-12-03-exercise.zip"
     }
   ],
   "stages": [
@@ -3266,6 +3420,30 @@ window.LEARNING_DATA = {
       "description": "对照 MAE 和 MSE 的计算及大误差的影响。",
       "lesson_date": "2026-12-02",
       "track": "综合复习",
+      "type": "官方资料"
+    },
+    {
+      "title": "MDN：Using the Fetch API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+      "description": "查响应状态检查和正文读取。",
+      "lesson_date": "2026-12-03",
+      "track": "全栈工程",
+      "type": "官方资料"
+    },
+    {
+      "title": "MDN：JSON.parse()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+      "description": "查 JSON 语法不合法时的 SyntaxError。",
+      "lesson_date": "2026-12-03",
+      "track": "全栈工程",
+      "type": "官方资料"
+    },
+    {
+      "title": "MDN：Number.isInteger()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isInteger",
+      "description": "比较整数、字符串与小数。",
+      "lesson_date": "2026-12-03",
+      "track": "全栈工程",
       "type": "官方资料"
     }
   ],
