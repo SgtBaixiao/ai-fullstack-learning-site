@@ -1,0 +1,10 @@
+[
+  {"seq":1,"run_id":"run-a","kind":"tool_started","call_id":"catalog-1","attempt":1},
+  {"seq":2,"run_id":"run-b","kind":"tool_started","call_id":"catalog-1","attempt":1},
+  {"seq":3,"run_id":"run-a","kind":"tool_result","call_id":"catalog-1","attempt":1,"status":"timeout"},
+  {"seq":4,"run_id":"run-a","kind":"retry_decided","call_id":"catalog-1","attempt":1,"reason":"attempt_budget_remaining"},
+  {"seq":5,"run_id":"run-b","kind":"tool_result","call_id":"catalog-1","attempt":1,"status":"ok"},
+  {"seq":6,"run_id":"run-a","kind":"tool_started","call_id":"catalog-1","attempt":2},
+  {"seq":7,"run_id":"run-a","kind":"tool_result","call_id":"catalog-1","attempt":2,"status":"ok"},
+  {"seq":8,"run_id":"run-a","kind":"run_finished","status":"success"}
+]

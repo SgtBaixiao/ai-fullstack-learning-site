@@ -1,6 +1,6 @@
 window.LEARNING_DATA = {
-  "today": "2026-12-03",
-  "updated": "2026-12-03",
+  "today": "2026-12-08",
+  "updated": "2026-12-08",
   "stage": "课程归档",
   "courses": [
     {
@@ -2925,6 +2925,567 @@ window.LEARNING_DATA = {
       ],
       "markdown_url": "materials/2026-12-03/lesson.md",
       "download_url": "materials/2026-12-03-exercise.zip"
+    },
+    {
+      "date": "2026-12-04",
+      "topic": "为什么平均值能做预测基线",
+      "track": "模型原理",
+      "summary": "手算训练 MSE，再换一组阅读时间，解释均值基线为何只在指定目标与样本内最优。",
+      "deliverable": "手算损失表、一条对称检查、新训练样本和验证解释",
+      "core": 60,
+      "optional": 60,
+      "exercises": [
+        "手算两个候选的训练平方误差",
+        "运行原例并检查等距候选",
+        "换一组训练数据，先预测再核对",
+        "设计新的均值和候选，说明验证集何时可用"
+      ],
+      "provided": true,
+      "delivered_on": "2026-12-08",
+      "preview_files": [],
+      "materials_intro": "在 starter 运行 constants.py，把输出和自己手算的结果对照。",
+      "materials_note": "使用 Python 3.9 或更新版本，无需装库。数据都是教学样本。",
+      "file_descriptions": {
+        "constants.py": "固定预测的训练与验证误差表",
+        "worksheet.md": "记录预测、修改与验证证据"
+      },
+      "learner_completed": null,
+      "passed_review": null,
+      "sections": [
+        {
+          "title": "课程导读",
+          "html": "<p>2026 年 12 月 4 日 · 起点诊断：模型原理 · 核心 60 分钟，可选 60 分钟。</p>",
+          "text": "\n2026 年 12 月 4 日 · 起点诊断：模型原理 · 核心 60 分钟，可选 60 分钟。\n",
+          "id": "section-0"
+        },
+        {
+          "title": "先决定给新文章估几分钟",
+          "html": "<p>假设阅读目录没有字数、难度等特征，只有过去三篇文章的实际阅读时间：8、10、12 分钟。对下一篇文章，你只能输出一个固定数字。该填 8、10 还是 12？今天先写好「怎样算错」，再用训练数据决定常数，最后看新文章上的误差。</p>\n<p>前面的误差课比较过 MAE 和 MSE。今天从零重算 MSE，再用它解释为什么训练均值会成为一条预测基线。会算平均数和平方、能读简单 Python 即可。后面的模型课可在同一份数据划分上比较「用特征预测」是否比常数更好。</p>\n<p>学完后，你要能手算一个候选的损失，解释均值成立的条件，并用独立数据判断一条对基线的结论有没有超出证据。</p>",
+          "text": "\n假设阅读目录没有字数、难度等特征，只有过去三篇文章的实际阅读时间：8、10、12 分钟。对下一篇文章，你只能输出一个固定数字。该填 8、10 还是 12？今天先写好「怎样算错」，再用训练数据决定常数，最后看新文章上的误差。\n\n前面的误差课比较过 MAE 和 MSE。今天从零重算 MSE，再用它解释为什么训练均值会成为一条预测基线。会算平均数和平方、能读简单 Python 即可。后面的模型课可在同一份数据划分上比较「用特征预测」是否比常数更好。\n\n学完后，你要能手算一个候选的损失，解释均值成立的条件，并用独立数据判断一条对基线的结论有没有超出证据。\n",
+          "id": "section-1"
+        },
+        {
+          "title": "固定预测值，找出平方误差最小的位置",
+          "html": "<p>把每篇文章视为一条样本，实际用时记为 <code>y</code>，固定预测记为 <code>c</code>。每一项误差先平方再平均，这就是 MSE。拿 <code>c = 8</code> 预测训练样本时，三个平方误差是 0、4、16，MSE 为 20/3 分钟²。平方后，差 4 分钟这一项的贡献是差 2 分钟那项的四倍。</p>\n<p>训练均值是 10。把误差拆成「样本离均值有多远」和「均值离预测有多远」：每项平方展开后，交叉项含有所有 <code>y - mean</code> 的和。对于训练样本，这个和是 <code>-2 + 0 + 2 = 0</code>。于是有：</p>\n<div class=\"code-block\"><div class=\"code-bar\"><span>text</span><button class=\"copy-code\" type=\"button\">复制代码</button></div><pre><code>训练 MSE(c) = 训练 MSE(训练均值) + (c - 训练均值)^2</code></pre></div>\n<p>第二项最小可取 0，所以在允许任意实数常数、每条样本权重相同、以训练 MSE 为目标时，训练均值最优。这个结论没有说每篇都花 10 分钟。它只在预测必须用同一个数的约束下成立。若只允许整数，找离均值最近的整数；若换成 MAE，最优候选由中位数决定。</p>",
+          "text": "\n把每篇文章视为一条样本，实际用时记为 `y`，固定预测记为 `c`。每一项误差先平方再平均，这就是 MSE。拿 `c = 8` 预测训练样本时，三个平方误差是 0、4、16，MSE 为 20/3 分钟²。平方后，差 4 分钟这一项的贡献是差 2 分钟那项的四倍。\n\n训练均值是 10。把误差拆成「样本离均值有多远」和「均值离预测有多远」：每项平方展开后，交叉项含有所有 `y - mean` 的和。对于训练样本，这个和是 `-2 + 0 + 2 = 0`。于是有：\n\n```text\n训练 MSE(c) = 训练 MSE(训练均值) + (c - 训练均值)^2\n```\n\n第二项最小可取 0，所以在允许任意实数常数、每条样本权重相同、以训练 MSE 为目标时，训练均值最优。这个结论没有说每篇都花 10 分钟。它只在预测必须用同一个数的约束下成立。若只允许整数，找离均值最近的整数；若换成 MAE，最优候选由中位数决定。\n",
+          "id": "section-2"
+        },
+        {
+          "title": "运行实验，看固定预测怎样遇上新数据",
+          "html": "<p>下载练习包，在解压后的 <code>starter</code> 目录执行。需要 Python 3.9 或更新版本，无需装库。</p>\n<div class=\"code-block\"><div class=\"code-bar\"><span>bash</span><button class=\"copy-code\" type=\"button\">复制代码</button></div><pre><code>python3 -B constants.py\npython3 -B constants.py --candidates 9 10 11 15</code></pre></div>\n<p>脚本先从 <code>TRAIN</code> 算出均值，再在同一张表里展示各候选的训练损失和验证损失。显示保留两位小数，比较时应使用未舍入的数。样本都是教学数据。</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table><thead><tr><th scope=\"col\">候选预测（分钟）</th><th scope=\"col\">训练 MSE：8、10、12</th><th scope=\"col\">验证 MSE：14、16</th></tr></thead><tbody><tr><td>8</td><td>6.67</td><td>50.00</td></tr><tr><td>10</td><td>2.67</td><td>26.00</td></tr><tr><td>12</td><td>6.67</td><td>10.00</td></tr><tr><td>15</td><td>27.67</td><td>1.00</td></tr></tbody></table></div>\n<p>验证样本更长，15 在这两条上的损失更小。训练均值仍是 10。如果你看完验证列后选择 15，这列就参与了选择；想评价这个新选择，需要另留未参与选择的样本。两条验证样本也不足以说明真实目录一定发生了分布变化。</p>",
+          "text": "\n下载练习包，在解压后的 `starter` 目录执行。需要 Python 3.9 或更新版本，无需装库。\n\n```bash\npython3 -B constants.py\npython3 -B constants.py --candidates 9 10 11 15\n```\n\n脚本先从 `TRAIN` 算出均值，再在同一张表里展示各候选的训练损失和验证损失。显示保留两位小数，比较时应使用未舍入的数。样本都是教学数据。\n\n| 候选预测（分钟） | 训练 MSE：8、10、12 | 验证 MSE：14、16 |\n| --- | --- | --- |\n| 8 | 6.67 | 50.00 |\n| 10 | 2.67 | 26.00 |\n| 12 | 6.67 | 10.00 |\n| 15 | 27.67 | 1.00 |\n\n验证样本更长，15 在这两条上的损失更小。训练均值仍是 10。如果你看完验证列后选择 15，这列就参与了选择；想评价这个新选择，需要另留未参与选择的样本。两条验证样本也不足以说明真实目录一定发生了分布变化。\n",
+          "id": "section-3"
+        },
+        {
+          "title": "60 分钟：先预测，再用一组新样本核对",
+          "html": "<div class=\"table-scroll\" tabindex=\"0\"><table><thead><tr><th scope=\"col\">用时</th><th scope=\"col\">动作</th><th scope=\"col\">留下的材料</th></tr></thead><tbody><tr><td>10 分钟</td><td>手算 8 和 10 在训练集的每项误差与 MSE。</td><td>单位明确的手算表</td></tr><tr><td>15 分钟</td><td>跑默认例和自选候选。找一对到 10 等距的候选，检查训练损失是否相同。</td><td>候选、预测和实际值</td></tr><tr><td>25 分钟</td><td>把训练样本换成 <code>2, 2, 8</code>，验证样本保持原样。先预测均值和 2、4、6 的训练损失，再运行。用一条 <code>assert</code> 验证对称候选的损失相等。</td><td>代码差异、输出和断言</td></tr><tr><td>10 分钟</td><td>自造一组均值不是整数的训练数据。写下你会拿哪个候选做基线、何时能看验证列，并回答下列问题。</td><td>新输入、预期和解释</td></tr></tbody></table></div>\n<p>验收时，三条训练样本能还原至少一行完整计算；新例中应该能指出哪个数字只由训练集算出。若换训练集后表中没出现预期候选，先查命令行输入和脚本打印出的数据，再查取平均和平方的位置。</p>",
+          "text": "\n| 用时 | 动作 | 留下的材料 |\n| --- | --- | --- |\n| 10 分钟 | 手算 8 和 10 在训练集的每项误差与 MSE。 | 单位明确的手算表 |\n| 15 分钟 | 跑默认例和自选候选。找一对到 10 等距的候选，检查训练损失是否相同。 | 候选、预测和实际值 |\n| 25 分钟 | 把训练样本换成 `2, 2, 8`，验证样本保持原样。先预测均值和 2、4、6 的训练损失，再运行。用一条 `assert` 验证对称候选的损失相等。 | 代码差异、输出和断言 |\n| 10 分钟 | 自造一组均值不是整数的训练数据。写下你会拿哪个候选做基线、何时能看验证列，并回答下列问题。 | 新输入、预期和解释 |\n\n验收时，三条训练样本能还原至少一行完整计算；新例中应该能指出哪个数字只由训练集算出。若换训练集后表中没出现预期候选，先查命令行输入和脚本打印出的数据，再查取平均和平方的位置。\n",
+          "id": "section-4"
+        },
+        {
+          "title": "用三个问题检查理解",
+          "html": "<ol><li><code>c = 9</code> 与 <code>c = 11</code> 在原训练集上为何同分？验证集必然也同分吗？</li><li>把平方误差换成绝对误差，为什么 <code>2, 2, 8</code> 的训练均值可能不是你想要的常数？请算两个候选比较。</li><li>如果验证列更喜欢 15，哪个环节可以参考这个结果？你还需要怎样的样本才能评价最终选择？</li></ol>",
+          "text": "\n1. `c = 9` 与 `c = 11` 在原训练集上为何同分？验证集必然也同分吗？\n2. 把平方误差换成绝对误差，为什么 `2, 2, 8` 的训练均值可能不是你想要的常数？请算两个候选比较。\n3. 如果验证列更喜欢 15，哪个环节可以参考这个结果？你还需要怎样的样本才能评价最终选择？\n",
+          "id": "section-5"
+        },
+        {
+          "title": "有第二小时再做",
+          "html": "<ul><li>25 分钟：给 <code>2, 2, 8</code> 再加一条 40，先预测均值与中位数的移动，再用 MAE 和 MSE 各算两条基线。写清指标的单位。</li><li>35 分钟：另留两条未参与选择的样本。在只看验证集的前提下选择候选，最后一次打开留出样本。分别写「训练学到了什么」「验证选了什么」「留出结果能说明什么」。</li></ul>",
+          "text": "\n- 25 分钟：给 `2, 2, 8` 再加一条 40，先预测均值与中位数的移动，再用 MAE 和 MSE 各算两条基线。写清指标的单位。\n- 35 分钟：另留两条未参与选择的样本。在只看验证集的前提下选择候选，最后一次打开留出样本。分别写「训练学到了什么」「验证选了什么」「留出结果能说明什么」。\n",
+          "id": "section-6"
+        },
+        {
+          "title": "参考资料",
+          "html": "<ul><li><a href=\"https://developers.google.com/machine-learning/crash-course/linear-regression/loss\" target=\"_blank\" rel=\"noopener noreferrer\">Google 机器学习速成课程：Loss</a>。看 MSE 和 MAE 的计算，核对为何平方会加重大误差的影响。</li><li><a href=\"https://d2l.ai/chapter_linear-regression/generalization.html\" target=\"_blank\" rel=\"noopener noreferrer\">《动手学深度学习》：Generalization</a>。从训练误差和泛化误差读起，再看验证集与测试集的用途。</li></ul>",
+          "text": "\n- [Google 机器学习速成课程：Loss](https://developers.google.com/machine-learning/crash-course/linear-regression/loss)。看 MSE 和 MAE 的计算，核对为何平方会加重大误差的影响。\n- [《动手学深度学习》：Generalization](https://d2l.ai/chapter_linear-regression/generalization.html)。从训练误差和泛化误差读起，再看验证集与测试集的用途。\n",
+          "id": "section-7"
+        },
+        {
+          "title": "示例验证",
+          "html": "<p>用 Python 3.9.6 跑过默认表和等距候选；把训练集换成 <code>2, 2, 8</code> 后，均值为 4，候选 2、4、6 的训练 MSE 分别为 12、8、12。这个小实验只检验给定样本上的计算。</p>",
+          "text": "\n用 Python 3.9.6 跑过默认表和等距候选；把训练集换成 `2, 2, 8` 后，均值为 4，候选 2、4、6 的训练 MSE 分别为 12、8、12。这个小实验只检验给定样本上的计算。\n",
+          "id": "section-8"
+        },
+        {
+          "title": "交回哪些证据",
+          "html": "<p>贴出手算表、一次新输入、脚本输出和断言。最后写一句你认为「训练最优」能说明什么，以及它还不能说明什么。</p>",
+          "text": "\n贴出手算表、一次新输入、脚本输出和断言。最后写一句你认为「训练最优」能说明什么，以及它还不能说明什么。",
+          "id": "section-9"
+        }
+      ],
+      "files": [
+        {
+          "name": "constants.py",
+          "href": "materials/2026-12-04/starter/constants.py",
+          "preview": false
+        },
+        {
+          "name": "worksheet.md",
+          "href": "materials/2026-12-04/starter/worksheet.md",
+          "preview": false
+        }
+      ],
+      "markdown_url": "materials/2026-12-04/lesson.md",
+      "download_url": "materials/2026-12-04-exercise.zip"
+    },
+    {
+      "date": "2026-12-05",
+      "topic": "用间距与网格排好一组卡片",
+      "track": "视觉设计",
+      "summary": "拆解 GOV.UK 内容列的对齐与分组，用同样的卡片内容比较宽屏、窄屏并设计两列版。",
+      "deliverable": "参考标注、两版排版稿、中间宽度和长标题的调整证据",
+      "core": 60,
+      "optional": 60,
+      "exercises": [
+        "标出参考里的对齐线和列边界",
+        "在两种宽度比较 A 和 B",
+        "设计中间宽度的两列排法",
+        "换长标题，自测换行与阅读顺序"
+      ],
+      "provided": true,
+      "delivered_on": "2026-12-08",
+      "preview_files": [
+        "index.html"
+      ],
+      "preview_label": "打开排版对照",
+      "materials_intro": "先打开排版对照，在宽屏和窄屏比较第三张卡片的位置和长标题。",
+      "materials_note": "示例只需浏览器。已检查 960 和 360 像素的起始版；中间宽度留给练习。",
+      "file_descriptions": {
+        "index.html": "同内容的 A/B 卡片排版",
+        "styles.css": "网格、留白与断点",
+        "worksheet.md": "记录预测、修改与验证证据"
+      },
+      "learner_completed": null,
+      "passed_review": null,
+      "sections": [
+        {
+          "title": "课程导读",
+          "html": "<p>2026 年 12 月 5 日 · 起点诊断：视觉设计 · 核心 60 分钟，可选 60 分钟。</p>",
+          "text": "\n2026 年 12 月 5 日 · 起点诊断：视觉设计 · 核心 60 分钟，可选 60 分钟。\n",
+          "id": "section-0"
+        },
+        {
+          "title": "先找三张卡片该共用哪条线",
+          "html": "<p>阅读目录要让人扫过标题、比较用时，再挑一篇。今天用同样的文案做两种排版。把浏览器缩到手机宽度时，第三张长标题怎么换行，比一张桌面截图更能暴露网格的边界。懂 HTML 标签就能开始；想先画草图，也可以用纸或设计工具。11 月的视觉课处理过层级和色彩，这次把注意力放到边缘、分组与跨宽度的布局。之后可以在比较过的方案上做组件和交互状态。</p>\n<p>学完后，你要能在真实参考里画出对齐线，解释两档间距各服务什么关系，并用宽、窄两张稿证明布局变了而阅读顺序仍清楚。</p>",
+          "text": "\n阅读目录要让人扫过标题、比较用时，再挑一篇。今天用同样的文案做两种排版。把浏览器缩到手机宽度时，第三张长标题怎么换行，比一张桌面截图更能暴露网格的边界。懂 HTML 标签就能开始；想先画草图，也可以用纸或设计工具。11 月的视觉课处理过层级和色彩，这次把注意力放到边缘、分组与跨宽度的布局。之后可以在比较过的方案上做组件和交互状态。\n\n学完后，你要能在真实参考里画出对齐线，解释两档间距各服务什么关系，并用宽、窄两张稿证明布局变了而阅读顺序仍清楚。\n",
+          "id": "section-1"
+        },
+        {
+          "title": "从 GOV.UK 的内容列借一条规则",
+          "html": "<p>打开 <a href=\"https://design-system.service.gov.uk/styles/layout/\" target=\"_blank\" rel=\"noopener noreferrer\">GOV.UK Design System：Layout</a>，找到「Two-thirds column」示例。看主标题、正文是否共用左边缘，再找这组文字的右边留给了什么：这个两分之三列示例把文本收在栅格的一部分，没有用装饰填满余下宽度。页面还展示两分之三与三分之一并列的用法；两者说明同一套网格允许单列阅读，也允许分出辅助区域。</p>\n<p>这里可以借用的是「让读者反复遇到可预测的起点」。卡片内容权重相当，所以练习里的三个条目采用等宽列。如果有一张承担主入口，就需要重新分配列宽或次序，不能把参考页的比例当万能答案。</p>",
+          "text": "\n打开 [GOV.UK Design System：Layout](https://design-system.service.gov.uk/styles/layout/)，找到「Two-thirds column」示例。看主标题、正文是否共用左边缘，再找这组文字的右边留给了什么：这个两分之三列示例把文本收在栅格的一部分，没有用装饰填满余下宽度。页面还展示两分之三与三分之一并列的用法；两者说明同一套网格允许单列阅读，也允许分出辅助区域。\n\n这里可以借用的是「让读者反复遇到可预测的起点」。卡片内容权重相当，所以练习里的三个条目采用等宽列。如果有一张承担主入口，就需要重新分配列宽或次序，不能把参考页的比例当万能答案。\n",
+          "id": "section-2"
+        },
+        {
+          "title": "看得见的分组来自两种距离",
+          "html": "<p>卡片之间的 <code>gap</code> 拉开不同条目；卡片内边距让文字远离边框。标题到分钟数的距离又可以比分钟数到说明更小，让标题和时长被一起扫到。少量可重复的尺寸比每张卡各设一个值更容易看出分组。对比时先固定颜色、文案和顺序，这样更容易看出哪些变化来自布局。</p>\n<p>示例 B 在宽屏用三个等宽轨道，轨道之间留 <code>1rem</code>。<code>minmax(0, 1fr)</code> 允许轨道变窄，但还得允许长文本换行。窗口宽度不超过 <code>42rem</code> 时网格变一列。实际项目的断点要看内容何时挤不下；这次先用这个值，观察什么内容最先受影响。</p>",
+          "text": "\n卡片之间的 `gap` 拉开不同条目；卡片内边距让文字远离边框。标题到分钟数的距离又可以比分钟数到说明更小，让标题和时长被一起扫到。少量可重复的尺寸比每张卡各设一个值更容易看出分组。对比时先固定颜色、文案和顺序，这样更容易看出哪些变化来自布局。\n\n示例 B 在宽屏用三个等宽轨道，轨道之间留 `1rem`。`minmax(0, 1fr)` 允许轨道变窄，但还得允许长文本换行。窗口宽度不超过 `42rem` 时网格变一列。实际项目的断点要看内容何时挤不下；这次先用这个值，观察什么内容最先受影响。\n",
+          "id": "section-3"
+        },
+        {
+          "title": "打开 A/B，对照两种宽度",
+          "html": "<p>在「材料」打开排版示例，或解压后用浏览器打开 <code>starter/index.html</code>。页面只用 HTML 和 CSS。两组的三篇文章及顺序相同：A 把第二张卡的顶部和文字起点错开，B 统一它们。先画出每组的卡片边缘和文字起点，再判断哪组更方便横向比较。</p>\n<p>用开发者工具的设备模式分别输入 <code>960px</code> 和 <code>360px</code>。宽屏 B 应有三列，窄屏 B 应从上到下排列。检查最末一张长标题能否换行，页面有没有横向滚动。若「960」下仍只有一列，先核对实际 CSS 视口宽度和媒体查询是否命中，再动列样式。DOM 中的列表顺序应和窄屏成品一致。</p>",
+          "text": "\n在「材料」打开排版示例，或解压后用浏览器打开 `starter/index.html`。页面只用 HTML 和 CSS。两组的三篇文章及顺序相同：A 把第二张卡的顶部和文字起点错开，B 统一它们。先画出每组的卡片边缘和文字起点，再判断哪组更方便横向比较。\n\n用开发者工具的设备模式分别输入 `960px` 和 `360px`。宽屏 B 应有三列，窄屏 B 应从上到下排列。检查最末一张长标题能否换行，页面有没有横向滚动。若「960」下仍只有一列，先核对实际 CSS 视口宽度和媒体查询是否命中，再动列样式。DOM 中的列表顺序应和窄屏成品一致。\n",
+          "id": "section-4"
+        },
+        {
+          "title": "独立增加中间宽度的布局",
+          "html": "<p>需求：桌面并排，普通平板宽度能同时比较两篇，手机仍是一列。保持三段标题、时长和说明原样。只改 B 的布局，保留 A 作为对照。给 B 设计一档两列，自己选触发宽度和理由。第三张卡在第二行时，明确你选择留出空位还是跨列，以及哪种做法更符合这三个条目的权重。</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table><thead><tr><th scope=\"col\">用时</th><th scope=\"col\">动作</th><th scope=\"col\">留下的材料</th></tr></thead><tbody><tr><td>10 分钟</td><td>在 GOV.UK 参考标左线、正文右边界和辅助区。</td><td>标注图或手绘</td></tr><tr><td>15 分钟</td><td>观察 A/B 在 960 和 360 像素下的差异。</td><td>两张截图或带尺寸草图</td></tr><tr><td>25 分钟</td><td>改 B，挑一个能出现两列的宽度，再重新看最窄版。</td><td>CSS 差异或标尺寸的两版稿</td></tr><tr><td>10 分钟</td><td>换一条更长的标题，自测换行并答题。</td><td>新输入和检查结果</td></tr></tbody></table></div>\n<p>验收时，用原文案给出 <code>960px</code> 三列、一个中间宽度两列、<code>360px</code> 一列的证据。手机第一到第三项的顺序不变，长标题不压住分钟数。交两张主要排版稿，另用一句话和一个小图或截图说明第三个宽度如何排。</p>",
+          "text": "\n需求：桌面并排，普通平板宽度能同时比较两篇，手机仍是一列。保持三段标题、时长和说明原样。只改 B 的布局，保留 A 作为对照。给 B 设计一档两列，自己选触发宽度和理由。第三张卡在第二行时，明确你选择留出空位还是跨列，以及哪种做法更符合这三个条目的权重。\n\n| 用时 | 动作 | 留下的材料 |\n| --- | --- | --- |\n| 10 分钟 | 在 GOV.UK 参考标左线、正文右边界和辅助区。 | 标注图或手绘 |\n| 15 分钟 | 观察 A/B 在 960 和 360 像素下的差异。 | 两张截图或带尺寸草图 |\n| 25 分钟 | 改 B，挑一个能出现两列的宽度，再重新看最窄版。 | CSS 差异或标尺寸的两版稿 |\n| 10 分钟 | 换一条更长的标题，自测换行并答题。 | 新输入和检查结果 |\n\n验收时，用原文案给出 `960px` 三列、一个中间宽度两列、`360px` 一列的证据。手机第一到第三项的顺序不变，长标题不压住分钟数。交两张主要排版稿，另用一句话和一个小图或截图说明第三个宽度如何排。\n",
+          "id": "section-5"
+        },
+        {
+          "title": "用三个问题检查理解",
+          "html": "<ol><li>把卡片内边距加大，卡片之间会更远吗？哪条 CSS 规则控制后者？</li><li>为什么只给第三张卡上更亮的颜色，不一定能修好对齐？请指出原本错开的是哪条视觉线。</li><li>两列版的第三张若跨满一行，会不会在视觉上变成主卡？你会用什么办法检查这个判断？</li></ol>",
+          "text": "\n1. 把卡片内边距加大，卡片之间会更远吗？哪条 CSS 规则控制后者？\n2. 为什么只给第三张卡上更亮的颜色，不一定能修好对齐？请指出原本错开的是哪条视觉线。\n3. 两列版的第三张若跨满一行，会不会在视觉上变成主卡？你会用什么办法检查这个判断？\n",
+          "id": "section-6"
+        },
+        {
+          "title": "有第二小时再做",
+          "html": "<ul><li>25 分钟：用预览工具把文字放大，或通过浏览器提高字号。记录发生截断、跳行或滚动的最小宽度，回看断点选得是否合适。</li><li>35 分钟：将同样的卡片做成「期刊目录」版，尝试强调字体和留白，同时保留阅读顺序。请把你借用的版式规则标出来，并说清哪些地方是自己的选择。</li></ul>",
+          "text": "\n- 25 分钟：用预览工具把文字放大，或通过浏览器提高字号。记录发生截断、跳行或滚动的最小宽度，回看断点选得是否合适。\n- 35 分钟：将同样的卡片做成「期刊目录」版，尝试强调字体和留白，同时保留阅读顺序。请把你借用的版式规则标出来，并说清哪些地方是自己的选择。\n",
+          "id": "section-7"
+        },
+        {
+          "title": "参考资料",
+          "html": "<ul><li><a href=\"https://design-system.service.gov.uk/styles/layout/\" target=\"_blank\" rel=\"noopener noreferrer\">GOV.UK Design System：Layout</a>。看页面中的两分之三列和两列示例，比较为什么相同的容器可以组织不同的阅读任务。</li><li><a href=\"https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids\" target=\"_blank\" rel=\"noopener noreferrer\">MDN：CSS Grid Layout</a>。读轨道、<code>gap</code> 和 <code>minmax()</code>，改例子前先辨认每条声明控制哪段距离。</li></ul>",
+          "text": "\n- [GOV.UK Design System：Layout](https://design-system.service.gov.uk/styles/layout/)。看页面中的两分之三列和两列示例，比较为什么相同的容器可以组织不同的阅读任务。\n- [MDN：CSS Grid Layout](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids)。读轨道、`gap` 和 `minmax()`，改例子前先辨认每条声明控制哪段距离。\n",
+          "id": "section-8"
+        },
+        {
+          "title": "示例验证",
+          "html": "<p>用浏览器检查了 960 和 360 像素两档：B 分别为三列和一列，两档都没有横向溢出，第三张卡的标题在分钟数之前。原例在 960 像素下标题换成两行；360 像素时单列卡片反而更宽，标题在该浏览器里排成一行。两列布局留给练习。</p>",
+          "text": "\n用浏览器检查了 960 和 360 像素两档：B 分别为三列和一列，两档都没有横向溢出，第三张卡的标题在分钟数之前。原例在 960 像素下标题换成两行；360 像素时单列卡片反而更宽，标题在该浏览器里排成一行。两列布局留给练习。\n",
+          "id": "section-9"
+        },
+        {
+          "title": "交回哪些证据",
+          "html": "<p>发参考标注和自己的两版稿，并写出切换宽度、第三张卡的排法和一次失败后的调整。选择实现版时附 CSS 差异；选择草图时标上列、间距和顺序。</p>",
+          "text": "\n发参考标注和自己的两版稿，并写出切换宽度、第三张卡的排法和一次失败后的调整。选择实现版时附 CSS 差异；选择草图时标上列、间距和顺序。",
+          "id": "section-10"
+        }
+      ],
+      "files": [
+        {
+          "name": "index.html",
+          "href": "materials/2026-12-05/starter/index.html",
+          "preview": true
+        },
+        {
+          "name": "styles.css",
+          "href": "materials/2026-12-05/starter/styles.css",
+          "preview": false
+        },
+        {
+          "name": "worksheet.md",
+          "href": "materials/2026-12-05/starter/worksheet.md",
+          "preview": false
+        }
+      ],
+      "markdown_url": "materials/2026-12-05/lesson.md",
+      "download_url": "materials/2026-12-05-exercise.zip"
+    },
+    {
+      "date": "2026-12-06",
+      "topic": "用条件更新一条数据库记录",
+      "track": "全栈工程",
+      "summary": "用旧状态约束 SQLite 更新，比较首次、重复和缺失 ID 的影响范围。",
+      "deliverable": "原始输出和修复对照、SQL 差异、四项检查及新行快照",
+      "core": 60,
+      "optional": 60,
+      "exercises": [
+        "预测并复现首次与重复更新的计数差异",
+        "找到 WHERE 里的旧状态缺口",
+        "修复后核对四项检查和前后快照",
+        "增加新 ID 或调用顺序，解释返回零的语义"
+      ],
+      "provided": true,
+      "delivered_on": "2026-12-08",
+      "preview_files": [],
+      "materials_intro": "在 starter 执行 python3 -B reading.py 11 11 21 99，观察重复调用。",
+      "materials_note": "起始四项中两项通过、两项预期失败；临时参考改动四项通过。",
+      "file_descriptions": {
+        "reading.py": "内存目录、条件更新与前后快照",
+        "check_exercise.py": "首次、重复和缺失行的检查",
+        "worksheet.md": "记录预测、修改与验证证据"
+      },
+      "learner_completed": null,
+      "passed_review": null,
+      "sections": [
+        {
+          "title": "课程导读",
+          "html": "<p>2026 年 12 月 6 日 · 起点诊断：全栈工程 · 核心 60 分钟，可选 60 分钟。</p>",
+          "text": "\n2026 年 12 月 6 日 · 起点诊断：全栈工程 · 核心 60 分钟，可选 60 分钟。\n",
+          "id": "section-0"
+        },
+        {
+          "title": "把「首次读完」变成可验证的动作",
+          "html": "<p>阅读目录有三条记录：11 和 31 未读，21 已读。现在需要标记 11 已读，并告诉调用者「这一次有几条从未读变成已读」。先猜：如果同一命令连续运行两次，第二次应该输出几？课里用 SQLite 观察两次调用的计数，以及另外两行是否被误改。</p>\n<p>前面的 SQL 课用 <code>WHERE</code> 找出想看的行。今天把同一个判断用于写入，并把旧状态加入条件。会读 Python 函数、知道 <code>SELECT</code> 用来查看数据就能开始。后面可以把同样的条件放入 API，并明确调用方如何读这个计数。</p>\n<p>学完后，你要能从业务要求写出更新条件、跑出更新前后的证据，并说清「没有发生转换」在什么情况下不等于「没找到」。</p>",
+          "text": "\n阅读目录有三条记录：11 和 31 未读，21 已读。现在需要标记 11 已读，并告诉调用者「这一次有几条从未读变成已读」。先猜：如果同一命令连续运行两次，第二次应该输出几？课里用 SQLite 观察两次调用的计数，以及另外两行是否被误改。\n\n前面的 SQL 课用 `WHERE` 找出想看的行。今天把同一个判断用于写入，并把旧状态加入条件。会读 Python 函数、知道 `SELECT` 用来查看数据就能开始。后面可以把同样的条件放入 API，并明确调用方如何读这个计数。\n\n学完后，你要能从业务要求写出更新条件、跑出更新前后的证据，并说清「没有发生转换」在什么情况下不等于「没找到」。\n",
+          "id": "section-1"
+        },
+        {
+          "title": "先决定哪些行有资格变化",
+          "html": "<p><code>UPDATE</code> 的 <code>SET</code> 写新值，<code>WHERE</code> 决定更新哪些行。用 <code>WHERE id = ?</code>，主键至多匹配一行。即使它原先已经是 1，这条更新仍会匹配它；这个样例的 SQLite 驱动仍报告 <code>rowcount = 1</code>。如果业务问的是「首次变成 1」，筛选还必须要求旧值是 0。条件和写入应留在同一条 SQL，避免先在应用里读状态、再用另一条宽松的语句更新。</p>\n<div class=\"code-block\"><div class=\"code-bar\"><span>text</span><button class=\"copy-code\" type=\"button\">复制代码</button></div><pre><code>参数（文章 ID） → mark_read（条件更新、提交） → 受影响行数\n                                     ↓\n                     snapshot（查询目标和旁边的记录）</code></pre></div>\n<p>示例使用参数占位符传入文章 ID。<code>with connection:</code> 在这次更新正常结束时提交事务；这里的连接由外层负责关闭。每次启动都会建一个新的内存库，因此重复操作要放在同一次进程里观察。样例没有测试多个进程同时更新，也没有演示如何把值存到磁盘上。</p>",
+          "text": "\n`UPDATE` 的 `SET` 写新值，`WHERE` 决定更新哪些行。用 `WHERE id = ?`，主键至多匹配一行。即使它原先已经是 1，这条更新仍会匹配它；这个样例的 SQLite 驱动仍报告 `rowcount = 1`。如果业务问的是「首次变成 1」，筛选还必须要求旧值是 0。条件和写入应留在同一条 SQL，避免先在应用里读状态、再用另一条宽松的语句更新。\n\n```text\n参数（文章 ID） → mark_read（条件更新、提交） → 受影响行数\n                                     ↓\n                     snapshot（查询目标和旁边的记录）\n```\n\n示例使用参数占位符传入文章 ID。`with connection:` 在这次更新正常结束时提交事务；这里的连接由外层负责关闭。每次启动都会建一个新的内存库，因此重复操作要放在同一次进程里观察。样例没有测试多个进程同时更新，也没有演示如何把值存到磁盘上。\n",
+          "id": "section-2"
+        },
+        {
+          "title": "先复现：行没变，计数为什么还是 1",
+          "html": "<p>下载并解压练习，在 <code>starter</code> 执行。需要 Python 3.9 或更新版本，使用自带的 <code>sqlite3</code>。</p>\n<div class=\"code-block\"><div class=\"code-bar\"><span>bash</span><button class=\"copy-code\" type=\"button\">复制代码</button></div><pre><code>python3 -B reading.py 11 11 21 99\npython3 -B check_exercise.py -v</code></pre></div>\n<p>起始版对 11 首次返回 1；第二次仍返回 1，行快照却和第一次结束时相同。对早就已读的 21 也返回 1，对不存在的 99 返回 0。停在第二次调用的 <code>mark_read</code>，看 ID 参数、实际 SQL 和随后查出的快照。<code>changed</code> 是命令行的栏名，初始版直接把驱动返回的行数填进去。</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table><thead><tr><th scope=\"col\">输入顺序</th><th scope=\"col\">应有转换数</th><th scope=\"col\">证据</th></tr></thead><tbody><tr><td>11（首次）</td><td>1</td><td>只有 11 由 0 变 1</td></tr><tr><td>11（重复）</td><td>0</td><td>所有行和上一次相同</td></tr><tr><td>21（原已读）</td><td>0</td><td>21 仍为 1</td></tr><tr><td>99（不存在）</td><td>0</td><td>记录数和各行内容不变</td></tr></tbody></table></div>",
+          "text": "\n下载并解压练习，在 `starter` 执行。需要 Python 3.9 或更新版本，使用自带的 `sqlite3`。\n\n```bash\npython3 -B reading.py 11 11 21 99\npython3 -B check_exercise.py -v\n```\n\n起始版对 11 首次返回 1；第二次仍返回 1，行快照却和第一次结束时相同。对早就已读的 21 也返回 1，对不存在的 99 返回 0。停在第二次调用的 `mark_read`，看 ID 参数、实际 SQL 和随后查出的快照。`changed` 是命令行的栏名，初始版直接把驱动返回的行数填进去。\n\n| 输入顺序 | 应有转换数 | 证据 |\n| --- | --- | --- |\n| 11（首次） | 1 | 只有 11 由 0 变 1 |\n| 11（重复） | 0 | 所有行和上一次相同 |\n| 21（原已读） | 0 | 21 仍为 1 |\n| 99（不存在） | 0 | 记录数和各行内容不变 |\n",
+          "id": "section-3"
+        },
+        {
+          "title": "独立增加旧状态条件",
+          "html": "<p>在 <code>reading.py</code> 修改一条更新语句，让数据库只更新符合两项条件的行：目标 ID 正确，旧值为未读。保留参数绑定、事务和返回值所在的位置；不要用命令行额外记住「这个 ID 调过几次」来修正显示。跑完原有四项检查，再给第 31 行补一个断言：先用 99 调用，随后 31 首次调用仍应返回 1，除 31 外的行不变。</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table><thead><tr><th scope=\"col\">用时</th><th scope=\"col\">动作</th><th scope=\"col\">留下的材料</th></tr></thead><tbody><tr><td>10 分钟</td><td>先写上表四行的预期，再运行命令。</td><td>预测和输出差异</td></tr><tr><td>15 分钟</td><td>追到调用处，定位重复返回 1 和哪条条件有关。</td><td>SQL、参数与一份快照</td></tr><tr><td>25 分钟</td><td>修改条件并重跑；加一组新的 ID 或调用顺序。</td><td>差异、测试结果和未变的行</td></tr><tr><td>10 分钟</td><td>解释返回零的两种情况并回答问题。</td><td>一句接口语义和证据</td></tr></tbody></table></div>\n<p>改完后应看到四项检查通过，命令顺序得到 <code>1, 0, 0, 0</code>。新断言还要能区分更新目标与其他行。若快照突然有多行改变，先看 SQL 是否还保留了 ID 条件。</p>",
+          "text": "\n在 `reading.py` 修改一条更新语句，让数据库只更新符合两项条件的行：目标 ID 正确，旧值为未读。保留参数绑定、事务和返回值所在的位置；不要用命令行额外记住「这个 ID 调过几次」来修正显示。跑完原有四项检查，再给第 31 行补一个断言：先用 99 调用，随后 31 首次调用仍应返回 1，除 31 外的行不变。\n\n| 用时 | 动作 | 留下的材料 |\n| --- | --- | --- |\n| 10 分钟 | 先写上表四行的预期，再运行命令。 | 预测和输出差异 |\n| 15 分钟 | 追到调用处，定位重复返回 1 和哪条条件有关。 | SQL、参数与一份快照 |\n| 25 分钟 | 修改条件并重跑；加一组新的 ID 或调用顺序。 | 差异、测试结果和未变的行 |\n| 10 分钟 | 解释返回零的两种情况并回答问题。 | 一句接口语义和证据 |\n\n改完后应看到四项检查通过，命令顺序得到 `1, 0, 0, 0`。新断言还要能区分更新目标与其他行。若快照突然有多行改变，先看 SQL 是否还保留了 ID 条件。\n",
+          "id": "section-4"
+        },
+        {
+          "title": "用三个问题检查理解",
+          "html": "<ol><li>去掉 ID 条件，只按未读更新，会改动哪些行？哪一个断言会报错？</li><li>为什么查到变化数为 0 无法区分「已读」和「不存在」？界面若要区分，需要什么额外信息？</li><li>如果开始允许「恢复未读」，旧状态条件要怎样随动作变化？写一个初值和调用序列验证它。</li></ol>",
+          "text": "\n1. 去掉 ID 条件，只按未读更新，会改动哪些行？哪一个断言会报错？\n2. 为什么查到变化数为 0 无法区分「已读」和「不存在」？界面若要区分，需要什么额外信息？\n3. 如果开始允许「恢复未读」，旧状态条件要怎样随动作变化？写一个初值和调用序列验证它。\n",
+          "id": "section-5"
+        },
+        {
+          "title": "有第二小时再做",
+          "html": "<ul><li>25 分钟：写一个 <code>mark_unread</code>，在一次运行里比较 <code>读完 → 恢复 → 再读完</code> 的变化和重复返回值。</li><li>35 分钟：用临时文件库验证提交与回滚。先在一条更新后故意抛出异常，把捕获写在事务上下文外，再查询并说明为什么前后状态一致。对照正常提交再重新打开库查看。</li></ul>",
+          "text": "\n- 25 分钟：写一个 `mark_unread`，在一次运行里比较 `读完 → 恢复 → 再读完` 的变化和重复返回值。\n- 35 分钟：用临时文件库验证提交与回滚。先在一条更新后故意抛出异常，把捕获写在事务上下文外，再查询并说明为什么前后状态一致。对照正常提交再重新打开库查看。\n",
+          "id": "section-6"
+        },
+        {
+          "title": "参考资料",
+          "html": "<ul><li><a href=\"https://www.sqlite.org/lang_update.html\" target=\"_blank\" rel=\"noopener noreferrer\">SQLite：UPDATE</a>。对照 <code>SET</code> 和 <code>WHERE</code> 的定义，确认省略 <code>WHERE</code> 会有什么影响。</li><li><a href=\"https://docs.python.org/3.9/library/sqlite3.html\" target=\"_blank\" rel=\"noopener noreferrer\">Python 3.9：sqlite3</a>。找参数绑定、<code>Cursor.rowcount</code> 和连接上下文管理器。返回值要结合实际语句解释，此处以示例的 SQLite 行为为准。</li></ul>",
+          "text": "\n- [SQLite：UPDATE](https://www.sqlite.org/lang_update.html)。对照 `SET` 和 `WHERE` 的定义，确认省略 `WHERE` 会有什么影响。\n- [Python 3.9：sqlite3](https://docs.python.org/3.9/library/sqlite3.html)。找参数绑定、`Cursor.rowcount` 和连接上下文管理器。返回值要结合实际语句解释，此处以示例的 SQLite 行为为准。\n",
+          "id": "section-7"
+        },
+        {
+          "title": "示例验证",
+          "html": "<p>用 Python 3.9.6 和 SQLite 3.51.0 检查：起始版四项中两项通过，另两项分别暴露重复调用和原已读行的问题。临时参考改动四项通过，并确认调用不存在的 99 后仍可更新 31。起始文件保留原样。</p>",
+          "text": "\n用 Python 3.9.6 和 SQLite 3.51.0 检查：起始版四项中两项通过，另两项分别暴露重复调用和原已读行的问题。临时参考改动四项通过，并确认调用不存在的 99 后仍可更新 31。起始文件保留原样。\n",
+          "id": "section-8"
+        },
+        {
+          "title": "交回哪些证据",
+          "html": "<p>贴出初始和修复后的两次调用、最小 SQL 差异、额外断言和行快照。用一句话说清这个函数的 <code>0</code> 向调用方承诺了什么。</p>",
+          "text": "\n贴出初始和修复后的两次调用、最小 SQL 差异、额外断言和行快照。用一句话说清这个函数的 `0` 向调用方承诺了什么。",
+          "id": "section-9"
+        }
+      ],
+      "files": [
+        {
+          "name": "check_exercise.py",
+          "href": "materials/2026-12-06/starter/check_exercise.py",
+          "preview": false
+        },
+        {
+          "name": "reading.py",
+          "href": "materials/2026-12-06/starter/reading.py",
+          "preview": false
+        },
+        {
+          "name": "worksheet.md",
+          "href": "materials/2026-12-06/starter/worksheet.md",
+          "preview": false
+        }
+      ],
+      "markdown_url": "materials/2026-12-06/lesson.md",
+      "download_url": "materials/2026-12-06-exercise.zip"
+    },
+    {
+      "date": "2026-12-07",
+      "topic": "从日志还原一次工具调用",
+      "track": "Agent 工程",
+      "summary": "从交错的离线工具事件恢复单次运行，区分重试决定、尝试结果和任务终态。",
+      "deliverable": "两条时序、筛选改动、四项检查和一个工具成功但任务失败的反例",
+      "core": 60,
+      "optional": 60,
+      "exercises": [
+        "手标两次运行的事件顺序",
+        "复现并定位日志归属错误",
+        "按运行筛选，检查工具成功与任务终态",
+        "自造反例，说明哪一步还没有证据"
+      ],
+      "provided": true,
+      "delivered_on": "2026-12-08",
+      "preview_files": [],
+      "materials_intro": "在 starter 运行 python3 -B reconstruct.py run-b，找出为什么拿到了另一条运行的终态。",
+      "materials_note": "起始四项中一项通过、三项预期失败；临时参考改动四项通过。无需接入模型。",
+      "file_descriptions": {
+        "events.json": "两条交错运行的教学事件",
+        "reconstruct.py": "筛选、时序与终态摘要",
+        "check_exercise.py": "归属、顺序和终态的检查",
+        "worksheet.md": "记录预测、修改与验证证据"
+      },
+      "learner_completed": null,
+      "passed_review": null,
+      "sections": [
+        {
+          "title": "课程导读",
+          "html": "<p>2026 年 12 月 7 日 · 起点诊断：Agent 工程 · 核心 60 分钟，可选 60 分钟。</p>",
+          "text": "\n2026 年 12 月 7 日 · 起点诊断：Agent 工程 · 核心 60 分钟，可选 60 分钟。\n",
+          "id": "section-0"
+        },
+        {
+          "title": "先问日志里混进了谁的结果",
+          "html": "<p>两次阅读目录任务同时运行，日志交错写入。两次都用了名为 <code>catalog-1</code> 的调用：一条记录说第一次超时，另一条记录又说第一次成功。你该先查结果字段，还是先找到记录属于哪次运行？今天要为其中一次任务恢复时序，并指出哪里没有证据宣称完成。</p>\n<p>重试课讲过工具失败后何时再发一次。今天换到事后的排查，用自带的固定日志重建动作与终态。能读字典、列表和 JSON 就能开始。下一课会换成普通命令行程序，继续用阶段日志把故障缩小到一个模块。整个示例离线，没有调用真实模型或工具。</p>",
+          "text": "\n两次阅读目录任务同时运行，日志交错写入。两次都用了名为 `catalog-1` 的调用：一条记录说第一次超时，另一条记录又说第一次成功。你该先查结果字段，还是先找到记录属于哪次运行？今天要为其中一次任务恢复时序，并指出哪里没有证据宣称完成。\n\n重试课讲过工具失败后何时再发一次。今天换到事后的排查，用自带的固定日志重建动作与终态。能读字典、列表和 JSON 就能开始。下一课会换成普通命令行程序，继续用阶段日志把故障缩小到一个模块。整个示例离线，没有调用真实模型或工具。\n",
+          "id": "section-1"
+        },
+        {
+          "title": "用四个字段读懂一条事件",
+          "html": "<div class=\"table-scroll\" tabindex=\"0\"><table><thead><tr><th scope=\"col\">字段</th><th scope=\"col\">在样例中回答的问题</th></tr></thead><tbody><tr><td><code>run_id</code></td><td>这是谁的整次运行？</td></tr><tr><td><code>call_id</code> 与 <code>attempt</code></td><td>这次运行里的哪个工具动作、第几次尝试？</td></tr><tr><td><code>seq</code></td><td>这份采集日志把它排在第几条？</td></tr><tr><td><code>kind</code> 加状态或原因</td><td>开始调用、收到结果、决定重试，还是记录任务终态？</td></tr></tbody></table></div>\n<p>先按 <code>run_id</code> 抽出目标事件，再按 <code>seq</code> 排序。此处 <code>seq</code> 是样例给出的统一顺序；时间戳或多机日志不一定能还原严格先后。<code>retry_decided</code> 说明程序打算重试，直到记录了下一条 <code>tool_started</code> 才知道真的发起了下一次尝试。</p>\n<p>对 <code>run-a</code>，序号 <code>1 → 3 → 4 → 6 → 7 → 8</code> 分别表示首次发起、超时、决定重试、再次发起、工具成功、运行成功。对 <code>run-b</code>，只有 <code>2 → 5</code>，能看出工具成功。本例把「终态没有证据」记为 <code>unknown</code>，运行可能还在继续，也可能漏记了终态；单靠这份日志不能作进一步判断。</p>",
+          "text": "\n| 字段 | 在样例中回答的问题 |\n| --- | --- |\n| `run_id` | 这是谁的整次运行？ |\n| `call_id` 与 `attempt` | 这次运行里的哪个工具动作、第几次尝试？ |\n| `seq` | 这份采集日志把它排在第几条？ |\n| `kind` 加状态或原因 | 开始调用、收到结果、决定重试，还是记录任务终态？ |\n\n先按 `run_id` 抽出目标事件，再按 `seq` 排序。此处 `seq` 是样例给出的统一顺序；时间戳或多机日志不一定能还原严格先后。`retry_decided` 说明程序打算重试，直到记录了下一条 `tool_started` 才知道真的发起了下一次尝试。\n\n对 `run-a`，序号 `1 → 3 → 4 → 6 → 7 → 8` 分别表示首次发起、超时、决定重试、再次发起、工具成功、运行成功。对 `run-b`，只有 `2 → 5`，能看出工具成功。本例把「终态没有证据」记为 `unknown`，运行可能还在继续，也可能漏记了终态；单靠这份日志不能作进一步判断。\n",
+          "id": "section-2"
+        },
+        {
+          "title": "跑起示例，找出错误的归属",
+          "html": "<p>在 <code>starter</code> 目录用 Python 3.9 或更新版本运行：</p>\n<div class=\"code-block\"><div class=\"code-bar\"><span>bash</span><button class=\"copy-code\" type=\"button\">复制代码</button></div><pre><code>python3 -B reconstruct.py run-a\npython3 -B reconstruct.py run-b\npython3 -B check_exercise.py -v</code></pre></div>\n<p>起始版给两个查询相同的序号、相同的 3 次尝试和 <code>success</code>，因为它跳过了按运行筛选。对照 <code>events.json</code> 的第 5 条和第 8 条：前者是 <code>run-b</code> 的工具结果，后者才是 <code>run-a</code> 的任务终态。即便工具名、一次调用的编号、局部状态相同，这两条也不能拼在一起。</p>",
+          "text": "\n在 `starter` 目录用 Python 3.9 或更新版本运行：\n\n```bash\npython3 -B reconstruct.py run-a\npython3 -B reconstruct.py run-b\npython3 -B check_exercise.py -v\n```\n\n起始版给两个查询相同的序号、相同的 3 次尝试和 `success`，因为它跳过了按运行筛选。对照 `events.json` 的第 5 条和第 8 条：前者是 `run-b` 的工具结果，后者才是 `run-a` 的任务终态。即便工具名、一次调用的编号、局部状态相同，这两条也不能拼在一起。\n",
+          "id": "section-3"
+        },
+        {
+          "title": "独立增加按运行筛选",
+          "html": "<p>修改 <code>events_for_run</code>，让它只留下目标运行的记录。保留后面的排序和终态判断。运行 <code>run-a</code> 应得到 2 次尝试、终态 <code>success</code>；运行 <code>run-b</code> 应得到 1 次尝试、终态 <code>unknown</code>；查不存在的 <code>run-c</code> 应是空序列、0 次尝试、终态 <code>unknown</code>。再造一个 <code>run-d</code>，让它先成功调用工具，最后却明确记录任务失败。把它的事件打乱并混入现有日志，先预测次数和终态，再用命令核对。</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table><thead><tr><th scope=\"col\">用时</th><th scope=\"col\">动作</th><th scope=\"col\">留下的材料</th></tr></thead><tbody><tr><td>10 分钟</td><td>手标 <code>run-a</code> 和 <code>run-b</code> 的序号与事件种类。</td><td>两条时序</td></tr><tr><td>15 分钟</td><td>跑查询，定位结果串到别的运行的地方。</td><td>错误输出和代码位置</td></tr><tr><td>25 分钟</td><td>改筛选，跑四项检查，再查自造的任务失败样本。</td><td>差异、测试结果、反例</td></tr><tr><td>10 分钟</td><td>说清每条证据的范围并答题。</td><td>一段故障解释</td></tr></tbody></table></div>\n<p>达到标准时，每次尝试能在时序里找到对应的开始事件；终态必须来自同一次运行的唯一 <code>run_finished</code>。你应能用新输入指出工具成功和任务成功为何需要分开判断。</p>",
+          "text": "\n修改 `events_for_run`，让它只留下目标运行的记录。保留后面的排序和终态判断。运行 `run-a` 应得到 2 次尝试、终态 `success`；运行 `run-b` 应得到 1 次尝试、终态 `unknown`；查不存在的 `run-c` 应是空序列、0 次尝试、终态 `unknown`。再造一个 `run-d`，让它先成功调用工具，最后却明确记录任务失败。把它的事件打乱并混入现有日志，先预测次数和终态，再用命令核对。\n\n| 用时 | 动作 | 留下的材料 |\n| --- | --- | --- |\n| 10 分钟 | 手标 `run-a` 和 `run-b` 的序号与事件种类。 | 两条时序 |\n| 15 分钟 | 跑查询，定位结果串到别的运行的地方。 | 错误输出和代码位置 |\n| 25 分钟 | 改筛选，跑四项检查，再查自造的任务失败样本。 | 差异、测试结果、反例 |\n| 10 分钟 | 说清每条证据的范围并答题。 | 一段故障解释 |\n\n达到标准时，每次尝试能在时序里找到对应的开始事件；终态必须来自同一次运行的唯一 `run_finished`。你应能用新输入指出工具成功和任务成功为何需要分开判断。\n",
+          "id": "section-4"
+        },
+        {
+          "title": "用三个问题检查理解",
+          "html": "<ol><li><code>run-a</code> 的哪两条记录能区分「打算重试」与「真的重试」？</li><li>只按 <code>call_id</code> 分组为什么会失败？如果一次运行同时发起两个不同工具，还要按哪些字段分组？</li><li>如果抓到两条相互冲突的终态，你会在摘要里显示什么，下一步去查什么？</li></ol>",
+          "text": "\n1. `run-a` 的哪两条记录能区分「打算重试」与「真的重试」？\n2. 只按 `call_id` 分组为什么会失败？如果一次运行同时发起两个不同工具，还要按哪些字段分组？\n3. 如果抓到两条相互冲突的终态，你会在摘要里显示什么，下一步去查什么？\n",
+          "id": "section-5"
+        },
+        {
+          "title": "有第二小时再做",
+          "html": "<ul><li>25 分钟：给同一次运行添加两个交错的调用，分别做小表。区分这份摘要的总尝试次数与单个工具的尝试次数。</li><li>35 分钟：写两个小样本，分别代表重复终态和相互冲突的终态。先决定怎样给排查者解释，再为摘要加上明确的异常原因和验证用例。不要把样例通过率当真实任务成功率。</li></ul>",
+          "text": "\n- 25 分钟：给同一次运行添加两个交错的调用，分别做小表。区分这份摘要的总尝试次数与单个工具的尝试次数。\n- 35 分钟：写两个小样本，分别代表重复终态和相互冲突的终态。先决定怎样给排查者解释，再为摘要加上明确的异常原因和验证用例。不要把样例通过率当真实任务成功率。\n",
+          "id": "section-6"
+        },
+        {
+          "title": "参考资料",
+          "html": "<ul><li><a href=\"https://opentelemetry.io/docs/specs/otel/logs/data-model/\" target=\"_blank\" rel=\"noopener noreferrer\">OpenTelemetry：Logs Data Model</a>。读 Trace Context Fields，理解日志如何用追踪和跨度标识关联；本课的字段是教学约定，并非规范的实现。</li><li><a href=\"https://www.w3.org/TR/trace-context/#trace-id\" target=\"_blank\" rel=\"noopener noreferrer\">W3C：Trace Context</a>。看 <code>trace-id</code> 与 <code>parent-id</code> 的用途，理解线上系统为什么要把上下文带过服务边界。今天不需要引入 HTTP 请求。</li></ul>",
+          "text": "\n- [OpenTelemetry：Logs Data Model](https://opentelemetry.io/docs/specs/otel/logs/data-model/)。读 Trace Context Fields，理解日志如何用追踪和跨度标识关联；本课的字段是教学约定，并非规范的实现。\n- [W3C：Trace Context](https://www.w3.org/TR/trace-context/#trace-id)。看 `trace-id` 与 `parent-id` 的用途，理解线上系统为什么要把上下文带过服务边界。今天不需要引入 HTTP 请求。\n",
+          "id": "section-7"
+        },
+        {
+          "title": "示例验证",
+          "html": "<p>用 Python 3.9.6 检查：起始版四项中一项通过，另三项暴露运行归属错误。临时参考改动四项通过，<code>run-b</code> 的终态由误报的 <code>success</code> 改为 <code>unknown</code>。核对的是固定日志的归属和顺序。</p>",
+          "text": "\n用 Python 3.9.6 检查：起始版四项中一项通过，另三项暴露运行归属错误。临时参考改动四项通过，`run-b` 的终态由误报的 `success` 改为 `unknown`。核对的是固定日志的归属和顺序。\n",
+          "id": "section-8"
+        },
+        {
+          "title": "交回哪些证据",
+          "html": "<p>贴两条时序、一段修复差异、检查输出和新反例。标出能确认的最后一步，以及如果必须查全任务结果，你还需要哪一条证据。</p>",
+          "text": "\n贴两条时序、一段修复差异、检查输出和新反例。标出能确认的最后一步，以及如果必须查全任务结果，你还需要哪一条证据。",
+          "id": "section-9"
+        }
+      ],
+      "files": [
+        {
+          "name": "check_exercise.py",
+          "href": "materials/2026-12-07/starter/check_exercise.py",
+          "preview": false
+        },
+        {
+          "name": "events.json",
+          "href": "materials/2026-12-07/starter/events.json",
+          "preview": false
+        },
+        {
+          "name": "reconstruct.py",
+          "href": "materials/2026-12-07/starter/reconstruct.py",
+          "preview": false
+        },
+        {
+          "name": "worksheet.md",
+          "href": "materials/2026-12-07/starter/worksheet.md",
+          "preview": false
+        }
+      ],
+      "markdown_url": "materials/2026-12-07/lesson.md",
+      "download_url": "materials/2026-12-07-exercise.zip"
+    },
+    {
+      "date": "2026-12-08",
+      "topic": "从运行参数与日志查本机启动失败",
+      "track": "全栈工程",
+      "summary": "用离线目录识别参数、文件、编码、JSON 和字段失败，验证修复后程序仍能正常启动。",
+      "deliverable": "复现命令、退出码、日志对照、七项检查和一组新输入",
+      "core": 60,
+      "optional": 60,
+      "exercises": [
+        "预测四条启动命令能走到哪一步",
+        "复现并定位找不到文件的误报",
+        "修复失败原因码，重跑七项检查",
+        "写新输入，对照日志、退出码和标准输出"
+      ],
+      "provided": true,
+      "delivered_on": "2026-12-08",
+      "preview_files": [],
+      "materials_intro": "在 starter 分别启动正常目录和 broken.json，保留标准错误与退出码。",
+      "materials_note": "起始七项中四项通过、三项预期失败；临时参考改动七项通过。",
+      "file_descriptions": {
+        "inspect_catalog.py": "命令行入口、目录读取和阶段日志",
+        "catalog.json": "正常的两条标题",
+        "broken.json": "带尾随逗号的 JSON",
+        "check_exercise.py": "真实子进程的七项启动检查",
+        "worksheet.md": "记录预测、修改与验证证据"
+      },
+      "learner_completed": null,
+      "passed_review": null,
+      "sections": [
+        {
+          "title": "课程导读",
+          "html": "<p>2026 年 12 月 8 日 · 起点诊断：全栈工程 · 核心 60 分钟，可选 60 分钟。</p>",
+          "text": "\n2026 年 12 月 8 日 · 起点诊断：全栈工程 · 核心 60 分钟，可选 60 分钟。\n",
+          "id": "section-0"
+        },
+        {
+          "title": "先跑三个命令，确认程序走到了哪一步",
+          "html": "<p>同一个读取目录的程序，有时在参数阶段就退出，有时走到读文件才退出。今天用一份离线样例找出证据，再修复一条误导日志：明明读到了文件，输出却说找不到。会在终端运行 Python 并能看懂异常处理即可开始。</p>\n<p>前一课用运行标识和事件区分工具动作与任务终态；这次把相同的证据习惯用到本地进程，按阶段缩小排查范围。下一次综合复习计划用一份自造输入复查修改，今天留下一条可重跑的反例就可以衔接。</p>\n<p>学完后，你要能用复现命令、退出码和阶段日志区分参数问题、文件读取问题和 JSON 格式问题，并用成功路径证明修复没有挡住正常启动。</p>",
+          "text": "\n同一个读取目录的程序，有时在参数阶段就退出，有时走到读文件才退出。今天用一份离线样例找出证据，再修复一条误导日志：明明读到了文件，输出却说找不到。会在终端运行 Python 并能看懂异常处理即可开始。\n\n前一课用运行标识和事件区分工具动作与任务终态；这次把相同的证据习惯用到本地进程，按阶段缩小排查范围。下一次综合复习计划用一份自造输入复查修改，今天留下一条可重跑的反例就可以衔接。\n\n学完后，你要能用复现命令、退出码和阶段日志区分参数问题、文件读取问题和 JSON 格式问题，并用成功路径证明修复没有挡住正常启动。\n",
+          "id": "section-1"
+        },
+        {
+          "title": "两个输出通道，三道检查",
+          "html": "<div class=\"code-block\"><div class=\"code-bar\"><span>text</span><button class=\"copy-code\" type=\"button\">复制代码</button></div><pre><code>参数解析 → 读本机文件、解码与解析 JSON → 检查 titles 字段 → 输出篇数</code></pre></div>\n<p>参数解析决定是不是给了 <code>--data</code>。它通过之后，<code>stage=args status=ok</code> 只说明拿到了路径参数，不能证明文件存在。读文件随后可能遇到路径不存在、路径其实是目录，或文件字节无法用 UTF-8 解码。成功读取并解码之后，才轮到 JSON 语法和目录字段约定。<code>{&quot;titles&quot;:[42]}</code> 是合法 JSON，但示例只接受字符串标题，所以它仍应被拒绝。</p>\n<p>业务结果通过标准输出 <code>stdout</code> 返回；日志和参数报错写进标准错误 <code>stderr</code>。Shell 用退出码表示进程是否成功。这里正常是 0，缺参数由 <code>argparse</code> 返回 2，样例自己处理的载入失败返回 1。退出码 1 只能让调用方知道启动失败，具体原因要看日志。</p>",
+          "text": "\n```text\n参数解析 → 读本机文件、解码与解析 JSON → 检查 titles 字段 → 输出篇数\n```\n\n参数解析决定是不是给了 `--data`。它通过之后，`stage=args status=ok` 只说明拿到了路径参数，不能证明文件存在。读文件随后可能遇到路径不存在、路径其实是目录，或文件字节无法用 UTF-8 解码。成功读取并解码之后，才轮到 JSON 语法和目录字段约定。`{\"titles\":[42]}` 是合法 JSON，但示例只接受字符串标题，所以它仍应被拒绝。\n\n业务结果通过标准输出 `stdout` 返回；日志和参数报错写进标准错误 `stderr`。Shell 用退出码表示进程是否成功。这里正常是 0，缺参数由 `argparse` 返回 2，样例自己处理的载入失败返回 1。退出码 1 只能让调用方知道启动失败，具体原因要看日志。\n",
+          "id": "section-2"
+        },
+        {
+          "title": "复现三类错误和一个成功结果",
+          "html": "<p>下载练习包并解压。在 <code>starter</code> 目录运行 Python 3.9 或更新版本。在 bash 或 zsh 中可用 <code>$?</code> 读取上一条命令的退出码，请紧接着查看。示例用相对路径，它从终端当前所在目录查找文件。</p>\n<div class=\"code-block\"><div class=\"code-bar\"><span>bash</span><button class=\"copy-code\" type=\"button\">复制代码</button></div><pre><code>python3 -B inspect_catalog.py\nprintf &#x27;exit=%s\\n&#x27; &quot;$?&quot;\npython3 -B inspect_catalog.py --data absent.json\nprintf &#x27;exit=%s\\n&#x27; &quot;$?&quot;\npython3 -B inspect_catalog.py --data broken.json\nprintf &#x27;exit=%s\\n&#x27; &quot;$?&quot;\npython3 -B inspect_catalog.py --data catalog.json\nprintf &#x27;exit=%s\\n&#x27; &quot;$?&quot;</code></pre></div>\n<div class=\"table-scroll\" tabindex=\"0\"><table><thead><tr><th scope=\"col\">输入</th><th scope=\"col\">退出码</th><th scope=\"col\">起始版怎么说</th></tr></thead><tbody><tr><td>不传参数</td><td>2</td><td><code>argparse</code> 提示缺 <code>--data</code>；未进入载入阶段</td></tr><tr><td>不存在的文件</td><td>1</td><td>参数通过，然后是 <code>code=not_found</code></td></tr><tr><td>有尾随逗号的 <code>broken.json</code></td><td>1</td><td>参数通过，也报 <code>code=not_found</code>；这里报错归错了类</td></tr><tr><td>正常的 <code>catalog.json</code></td><td>0</td><td>载入通过，标准输出为 <code>titles=2</code></td></tr></tbody></table></div>\n<p>要单独看失败的业务输出与日志，可用 <code>python3 -B inspect_catalog.py --data broken.json &gt;result.txt 2&gt;startup.log</code>，紧接着看退出码，再读两个文件。成功命令从别的目录启动时如果报找不到，先检查 <code>pwd</code>，再改成从该目录可访问的文件路径。不要用改工作目录来解释 JSON 样本里确实存在的语法错误。</p>",
+          "text": "\n下载练习包并解压。在 `starter` 目录运行 Python 3.9 或更新版本。在 bash 或 zsh 中可用 `$?` 读取上一条命令的退出码，请紧接着查看。示例用相对路径，它从终端当前所在目录查找文件。\n\n```bash\npython3 -B inspect_catalog.py\nprintf 'exit=%s\\n' \"$?\"\npython3 -B inspect_catalog.py --data absent.json\nprintf 'exit=%s\\n' \"$?\"\npython3 -B inspect_catalog.py --data broken.json\nprintf 'exit=%s\\n' \"$?\"\npython3 -B inspect_catalog.py --data catalog.json\nprintf 'exit=%s\\n' \"$?\"\n```\n\n| 输入 | 退出码 | 起始版怎么说 |\n| --- | --- | --- |\n| 不传参数 | 2 | `argparse` 提示缺 `--data`；未进入载入阶段 |\n| 不存在的文件 | 1 | 参数通过，然后是 `code=not_found` |\n| 有尾随逗号的 `broken.json` | 1 | 参数通过，也报 `code=not_found`；这里报错归错了类 |\n| 正常的 `catalog.json` | 0 | 载入通过，标准输出为 `titles=2` |\n\n要单独看失败的业务输出与日志，可用 `python3 -B inspect_catalog.py --data broken.json >result.txt 2>startup.log`，紧接着看退出码，再读两个文件。成功命令从别的目录启动时如果报找不到，先检查 `pwd`，再改成从该目录可访问的文件路径。不要用改工作目录来解释 JSON 样本里确实存在的语法错误。\n",
+          "id": "section-3"
+        },
+        {
+          "title": "独立增加分阶段的原因码",
+          "html": "<p>先在 IDE 找共同的异常分支。让 <code>FileNotFoundError</code> 保留 <code>not_found</code>，<code>json.JSONDecodeError</code> 返回 <code>invalid_json</code>，文本解码失败返回 <code>invalid_encoding</code>，其余 <code>OSError</code> 返回 <code>read_error</code>。匹配异常时先处理具体类型，因为 <code>FileNotFoundError</code> 属于 <code>OSError</code>。保留字段形状失败的 <code>invalid_catalog</code>。失败都不应在标准输出冒出篇数，成功仍返回 <code>titles=2</code>。</p>\n<div class=\"code-block\"><div class=\"code-bar\"><span>bash</span><button class=\"copy-code\" type=\"button\">复制代码</button></div><pre><code>python3 -B check_exercise.py -v</code></pre></div>\n<p>原有检查在子进程里覆盖缺参数、缺文件、目录当文件、无效 UTF-8、无效 JSON、合法 JSON 但字段不符，以及正常载入。加一份你自造的有效空目录 <code>{&quot;titles&quot;:[]}</code> 或其它结构反例，先预测阶段、退出码和标准输出，再实际验证。</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table><thead><tr><th scope=\"col\">用时</th><th scope=\"col\">动作</th><th scope=\"col\">留下的材料</th></tr></thead><tbody><tr><td>10 分钟</td><td>预测四条命令最后能走到哪里。</td><td>一张预期表</td></tr><tr><td>15 分钟</td><td>重现坏文件，找出日志为什么误报不存在。</td><td>命令、日志、退出码和定位行</td></tr><tr><td>25 分钟</td><td>改异常分支、跑七项检查，再跑一个新输入。</td><td>最小差异、检查输出和新样本</td></tr><tr><td>10 分钟</td><td>把修复前后的原因码对照起来并答题。</td><td>一段可重现的说明</td></tr></tbody></table></div>\n<p>达到标准时，七项检查通过，坏 JSON 与缺文件可从日志区分，正常目录仍成功。新输入至少要验证一次原案例还没有证明的行为。</p>",
+          "text": "\n先在 IDE 找共同的异常分支。让 `FileNotFoundError` 保留 `not_found`，`json.JSONDecodeError` 返回 `invalid_json`，文本解码失败返回 `invalid_encoding`，其余 `OSError` 返回 `read_error`。匹配异常时先处理具体类型，因为 `FileNotFoundError` 属于 `OSError`。保留字段形状失败的 `invalid_catalog`。失败都不应在标准输出冒出篇数，成功仍返回 `titles=2`。\n\n```bash\npython3 -B check_exercise.py -v\n```\n\n原有检查在子进程里覆盖缺参数、缺文件、目录当文件、无效 UTF-8、无效 JSON、合法 JSON 但字段不符，以及正常载入。加一份你自造的有效空目录 `{\"titles\":[]}` 或其它结构反例，先预测阶段、退出码和标准输出，再实际验证。\n\n| 用时 | 动作 | 留下的材料 |\n| --- | --- | --- |\n| 10 分钟 | 预测四条命令最后能走到哪里。 | 一张预期表 |\n| 15 分钟 | 重现坏文件，找出日志为什么误报不存在。 | 命令、日志、退出码和定位行 |\n| 25 分钟 | 改异常分支、跑七项检查，再跑一个新输入。 | 最小差异、检查输出和新样本 |\n| 10 分钟 | 把修复前后的原因码对照起来并答题。 | 一段可重现的说明 |\n\n达到标准时，七项检查通过，坏 JSON 与缺文件可从日志区分，正常目录仍成功。新输入至少要验证一次原案例还没有证明的行为。\n",
+          "id": "section-4"
+        },
+        {
+          "title": "用三个问题检查理解",
+          "html": "<ol><li>为什么有 <code>stage=args status=ok</code>，还可能因为路径不存在而失败？下一步会看什么？</li><li>合法但列表为空的目录与标题字段缺失的 JSON，预期退出码和业务输出各是什么？</li><li>如果把 <code>OSError</code> 的捕获放在 <code>FileNotFoundError</code> 前面，缺文件会走到哪条日志？怎么用已有检查证明？</li></ol>",
+          "text": "\n1. 为什么有 `stage=args status=ok`，还可能因为路径不存在而失败？下一步会看什么？\n2. 合法但列表为空的目录与标题字段缺失的 JSON，预期退出码和业务输出各是什么？\n3. 如果把 `OSError` 的捕获放在 `FileNotFoundError` 前面，缺文件会走到哪条日志？怎么用已有检查证明？\n",
+          "id": "section-5"
+        },
+        {
+          "title": "有第二小时再做",
+          "html": "<ul><li>25 分钟：分别从 <code>starter</code> 和父目录启动。记录 <code>pwd</code>、同一相对参数的结果和修正命令，说明相对路径究竟相对于什么。</li><li>35 分钟：设计一份适合这个 CLI 的日志表，写清事件阶段、稳定原因码和调用方可做的下一步。增加一个新断言，验证失败时标准输出始终为空，以便后续脚本安全解析成功结果。</li></ul>",
+          "text": "\n- 25 分钟：分别从 `starter` 和父目录启动。记录 `pwd`、同一相对参数的结果和修正命令，说明相对路径究竟相对于什么。\n- 35 分钟：设计一份适合这个 CLI 的日志表，写清事件阶段、稳定原因码和调用方可做的下一步。增加一个新断言，验证失败时标准输出始终为空，以便后续脚本安全解析成功结果。\n",
+          "id": "section-6"
+        },
+        {
+          "title": "参考资料",
+          "html": "<ul><li><a href=\"https://docs.python.org/3.9/library/argparse.html#argparse.ArgumentParser.error\" target=\"_blank\" rel=\"noopener noreferrer\">Python 3.9：argparse</a>。看 <code>error()</code> 的默认退出行为，对照缺参数时的标准错误和退出码。</li><li><a href=\"https://docs.python.org/3.9/library/pathlib.html#pathlib.Path.read_text\" target=\"_blank\" rel=\"noopener noreferrer\">Python 3.9：pathlib</a>。找 <code>read_text()</code> 的编码参数，再对照示例怎样把路径交给本机文件系统。</li><li><a href=\"https://docs.python.org/3.9/library/json.html#json.loads\" target=\"_blank\" rel=\"noopener noreferrer\">Python 3.9：json</a>。读返回值和 <code>JSONDecodeError</code>，分清语法通过和数据契约通过。</li></ul>",
+          "text": "\n- [Python 3.9：argparse](https://docs.python.org/3.9/library/argparse.html#argparse.ArgumentParser.error)。看 `error()` 的默认退出行为，对照缺参数时的标准错误和退出码。\n- [Python 3.9：pathlib](https://docs.python.org/3.9/library/pathlib.html#pathlib.Path.read_text)。找 `read_text()` 的编码参数，再对照示例怎样把路径交给本机文件系统。\n- [Python 3.9：json](https://docs.python.org/3.9/library/json.html#json.loads)。读返回值和 `JSONDecodeError`，分清语法通过和数据契约通过。\n",
+          "id": "section-7"
+        },
+        {
+          "title": "示例验证",
+          "html": "<p>用 Python 3.9.6 启动子进程检查：起始版七项中四项通过，另外三项暴露错误码归类问题。临时参考改动七项通过，额外的空目录输入返回 <code>titles=0</code> 和退出码 0。起始文件保留原样。</p>",
+          "text": "\n用 Python 3.9.6 启动子进程检查：起始版七项中四项通过，另外三项暴露错误码归类问题。临时参考改动七项通过，额外的空目录输入返回 `titles=0` 和退出码 0。起始文件保留原样。\n",
+          "id": "section-8"
+        },
+        {
+          "title": "交回哪些证据",
+          "html": "<p>提交复现命令、修复前后的日志和退出码、最小代码差异及一组自造输入。说明重跑成功路径时，你查了哪个输出才能确认正常启动。</p>",
+          "text": "\n提交复现命令、修复前后的日志和退出码、最小代码差异及一组自造输入。说明重跑成功路径时，你查了哪个输出才能确认正常启动。",
+          "id": "section-9"
+        }
+      ],
+      "files": [
+        {
+          "name": "broken.json",
+          "href": "materials/2026-12-08/starter/broken.json",
+          "preview": false
+        },
+        {
+          "name": "catalog.json",
+          "href": "materials/2026-12-08/starter/catalog.json",
+          "preview": false
+        },
+        {
+          "name": "check_exercise.py",
+          "href": "materials/2026-12-08/starter/check_exercise.py",
+          "preview": false
+        },
+        {
+          "name": "inspect_catalog.py",
+          "href": "materials/2026-12-08/starter/inspect_catalog.py",
+          "preview": false
+        },
+        {
+          "name": "worksheet.md",
+          "href": "materials/2026-12-08/starter/worksheet.md",
+          "preview": false
+        }
+      ],
+      "markdown_url": "materials/2026-12-08/lesson.md",
+      "download_url": "materials/2026-12-08-exercise.zip"
     }
   ],
   "stages": [
@@ -3445,6 +4006,94 @@ window.LEARNING_DATA = {
       "lesson_date": "2026-12-03",
       "track": "全栈工程",
       "type": "官方资料"
+    },
+    {
+      "title": "Google 机器学习速成课程：Loss",
+      "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/loss",
+      "description": "看 MSE 和 MAE 的计算，核对为何平方会加重大误差的影响。",
+      "lesson_date": "2026-12-04",
+      "track": "模型原理",
+      "type": "原始资料"
+    },
+    {
+      "title": "《动手学深度学习》：Generalization",
+      "url": "https://d2l.ai/chapter_linear-regression/generalization.html",
+      "description": "从训练误差和泛化误差读起，再看验证集与测试集的用途。",
+      "lesson_date": "2026-12-04",
+      "track": "模型原理",
+      "type": "原始资料"
+    },
+    {
+      "title": "GOV.UK Design System：Layout",
+      "url": "https://design-system.service.gov.uk/styles/layout/",
+      "description": "看页面中的两分之三列和两列示例，比较为什么相同的容器可以组织不同的阅读任务。",
+      "lesson_date": "2026-12-05",
+      "track": "视觉设计",
+      "type": "原始资料"
+    },
+    {
+      "title": "MDN：CSS Grid Layout",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids",
+      "description": "读轨道、`gap` 和 `minmax()`，改例子前先辨认每条声明控制哪段距离。",
+      "lesson_date": "2026-12-05",
+      "track": "视觉设计",
+      "type": "原始资料"
+    },
+    {
+      "title": "SQLite：UPDATE",
+      "url": "https://www.sqlite.org/lang_update.html",
+      "description": "对照 `SET` 和 `WHERE` 的定义，确认省略 `WHERE` 会有什么影响。",
+      "lesson_date": "2026-12-06",
+      "track": "全栈工程",
+      "type": "原始资料"
+    },
+    {
+      "title": "Python 3.9：sqlite3",
+      "url": "https://docs.python.org/3.9/library/sqlite3.html",
+      "description": "找参数绑定、`Cursor.rowcount` 和连接上下文管理器。返回值要结合实际语句解释，此处以示例的 SQLite 行为为准。",
+      "lesson_date": "2026-12-06",
+      "track": "全栈工程",
+      "type": "原始资料"
+    },
+    {
+      "title": "OpenTelemetry：Logs Data Model",
+      "url": "https://opentelemetry.io/docs/specs/otel/logs/data-model/",
+      "description": "读 Trace Context Fields，理解日志如何用追踪和跨度标识关联；本课的字段是教学约定，并非规范的实现。",
+      "lesson_date": "2026-12-07",
+      "track": "Agent 工程",
+      "type": "原始资料"
+    },
+    {
+      "title": "W3C：Trace Context",
+      "url": "https://www.w3.org/TR/trace-context/#trace-id",
+      "description": "看 `trace-id` 与 `parent-id` 的用途，理解线上系统为什么要把上下文带过服务边界。今天不需要引入 HTTP 请求。",
+      "lesson_date": "2026-12-07",
+      "track": "Agent 工程",
+      "type": "原始资料"
+    },
+    {
+      "title": "Python 3.9：argparse",
+      "url": "https://docs.python.org/3.9/library/argparse.html#argparse.ArgumentParser.error",
+      "description": "看 `error()` 的默认退出行为，对照缺参数时的标准错误和退出码。",
+      "lesson_date": "2026-12-08",
+      "track": "全栈工程",
+      "type": "原始资料"
+    },
+    {
+      "title": "Python 3.9：pathlib",
+      "url": "https://docs.python.org/3.9/library/pathlib.html#pathlib.Path.read_text",
+      "description": "找 `read_text()` 的编码参数，再对照示例怎样把路径交给本机文件系统。",
+      "lesson_date": "2026-12-08",
+      "track": "全栈工程",
+      "type": "原始资料"
+    },
+    {
+      "title": "Python 3.9：json",
+      "url": "https://docs.python.org/3.9/library/json.html#json.loads",
+      "description": "读返回值和 `JSONDecodeError`，分清语法通过和数据契约通过。",
+      "lesson_date": "2026-12-08",
+      "track": "全栈工程",
+      "type": "原始资料"
     }
   ],
   "sources": [
