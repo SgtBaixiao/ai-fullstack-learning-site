@@ -1,6 +1,6 @@
 window.LEARNING_DATA = {
-  "today": "2026-12-08",
-  "updated": "2026-12-08",
+  "today": "2026-12-09",
+  "updated": "2026-12-09",
   "stage": "课程归档",
   "courses": [
     {
@@ -3486,6 +3486,120 @@ window.LEARNING_DATA = {
       ],
       "markdown_url": "materials/2026-12-08/lesson.md",
       "download_url": "materials/2026-12-08-exercise.zip"
+    },
+    {
+      "date": "2026-12-09",
+      "topic": "用一份新输入复查本周改动",
+      "track": "综合复习",
+      "summary": "用一份新阅读目录暴露「不超过」的边界错误，先写断言，再定位并核对修改。",
+      "deliverable": "新目录、手算预期、同一断言的前后结果和最小差异",
+      "core": 60,
+      "optional": 60,
+      "exercises": [
+        "手算原始目录，运行原有四项检查",
+        "自造目录并添加一条修复前会失败的断言",
+        "追到匹配条件并做最小修改",
+        "用同一份输入对照修改前后，再验证展示上限"
+      ],
+      "provided": true,
+      "delivered_on": "2026-12-09",
+      "preview_files": [],
+      "materials_intro": "解压后进入 starter，先运行 catalog.py 和原有四项检查，再自己造一份目录。",
+      "materials_note": "起始四项全过。额外边界检查修复前失败，临时参考改动五项全过。使用 Python 标准库。",
+      "file_descriptions": {
+        "catalog.py": "命令行、目录筛选和计数",
+        "sample.json": "不含等值边界的四条目录记录",
+        "check_exercise.py": "四条现有检查，供新增边界断言",
+        "worksheet.md": "预期、定位和修改前后对照"
+      },
+      "learner_completed": null,
+      "passed_review": null,
+      "sections": [
+        {
+          "title": "课程导读",
+          "html": "<p>2026 年 12 月 9 日 · 起点诊断：综合复习 · 核心 60 分钟，可选 60 分钟。</p>",
+          "text": "\n2026 年 12 月 9 日 · 起点诊断：综合复习 · 核心 60 分钟，可选 60 分钟。\n",
+          "id": "section-0"
+        },
+        {
+          "title": "四项检查都过了，先别改代码",
+          "html": "<p>阅读目录要找「未读、用时不超过 15 分钟」的文章，按输入顺序展示前 1 篇，同时告诉读者一共有几篇符合条件。示例程序已经有四项检查，它们都能通过。今天要自己换一份输入，让遗漏的边界暴露出来，再沿着函数找到原因。</p>\n<p>12 月 3 日的课区分了匹配总数与展示数，12 月 6 日练习把业务条件写进查询，12 月 8 日练习用输出缩小排查范围。这节课把这三个判断放进一个离线例子。会读 Python 的列表和函数、能运行终端命令即可开始；旧练习不用先补完。下次可把同样的核对方法用到 HTTP 接口，检查参数和返回字段是否符合约定。</p>\n<p>学完后，你应能把一句需求转成可执行的断言，说明是哪一层先偏离预期，并用同一份输入比较修改前后。</p>",
+          "text": "\n阅读目录要找「未读、用时不超过 15 分钟」的文章，按输入顺序展示前 1 篇，同时告诉读者一共有几篇符合条件。示例程序已经有四项检查，它们都能通过。今天要自己换一份输入，让遗漏的边界暴露出来，再沿着函数找到原因。\n\n12 月 3 日的课区分了匹配总数与展示数，12 月 6 日练习把业务条件写进查询，12 月 8 日练习用输出缩小排查范围。这节课把这三个判断放进一个离线例子。会读 Python 的列表和函数、能运行终端命令即可开始；旧练习不用先补完。下次可把同样的核对方法用到 HTTP 接口，检查参数和返回字段是否符合约定。\n\n学完后，你应能把一句需求转成可执行的断言，说明是哪一层先偏离预期，并用同一份输入比较修改前后。\n",
+          "id": "section-1"
+        },
+        {
+          "title": "先定结果，再看程序怎么走",
+          "html": "<p>「不超过」包括恰好等于上限。可以把规则拆成三件事：先保留未读且符合分钟限制的文章，再按原顺序取前几篇，最后分别报告匹配总数和展示的 ID。匹配总数来自完整的匹配列表；改展示上限只应改变展示结果。</p>\n<div class=\"code-block\"><div class=\"code-bar\"><span>text</span><button class=\"copy-code\" type=\"button\">复制代码</button></div><pre><code>JSON 目录 + 命令参数 → select_readings 匹配 → build_result 计数和截取 → CLI 输出 JSON</code></pre></div>\n<p>如果总数就错了，检查截取前的匹配列表。总数正确、第一篇不对，则比较匹配顺序和截取结果。用 IDE 从 <code>main</code> 跳到 <code>build_result</code>，观察 <code>matches</code> 和 <code>shown</code> 两个列表，就能验证这个判断。命令行负责读取输入和输出 JSON；检查分钟条件时可以直接调用业务函数，不必每次启动子进程。示例数据预先约定字段齐全，文件错误和字段校验留在前面的课里。</p>",
+          "text": "\n「不超过」包括恰好等于上限。可以把规则拆成三件事：先保留未读且符合分钟限制的文章，再按原顺序取前几篇，最后分别报告匹配总数和展示的 ID。匹配总数来自完整的匹配列表；改展示上限只应改变展示结果。\n\n```text\nJSON 目录 + 命令参数 → select_readings 匹配 → build_result 计数和截取 → CLI 输出 JSON\n```\n\n如果总数就错了，检查截取前的匹配列表。总数正确、第一篇不对，则比较匹配顺序和截取结果。用 IDE 从 `main` 跳到 `build_result`，观察 `matches` 和 `shown` 两个列表，就能验证这个判断。命令行负责读取输入和输出 JSON；检查分钟条件时可以直接调用业务函数，不必每次启动子进程。示例数据预先约定字段齐全，文件错误和字段校验留在前面的课里。\n",
+          "id": "section-2"
+        },
+        {
+          "title": "跑起始版，查它究竟检验了什么",
+          "html": "<p>从「示例与材料」下载练习包，解压后在 <code>starter</code> 目录运行。使用 Python 3.9 或更新版本，无需装库。</p>\n<div class=\"code-block\"><div class=\"code-bar\"><span>bash</span><button class=\"copy-code\" type=\"button\">复制代码</button></div><pre><code>python3 -B catalog.py --max-minutes 15 --limit 1\npython3 -B check_exercise.py -v</code></pre></div>\n<p>起始目录按顺序有四条：41 未读 9 分钟，21 已读 10 分钟，11 未读 20 分钟，31 未读 7 分钟。应输出 <code>{&quot;match_count&quot;: 2, &quot;shown_ids&quot;: [41]}</code>。这四条足以检查读过的记录是否排除、输入顺序是否保留，以及截取是否影响总数，但没有一条恰好 15 分钟。</p>",
+          "text": "\n从「示例与材料」下载练习包，解压后在 `starter` 目录运行。使用 Python 3.9 或更新版本，无需装库。\n\n```bash\npython3 -B catalog.py --max-minutes 15 --limit 1\npython3 -B check_exercise.py -v\n```\n\n起始目录按顺序有四条：41 未读 9 分钟，21 已读 10 分钟，11 未读 20 分钟，31 未读 7 分钟。应输出 `{\"match_count\": 2, \"shown_ids\": [41]}`。这四条足以检查读过的记录是否排除、输入顺序是否保留，以及截取是否影响总数，但没有一条恰好 15 分钟。\n",
+          "id": "section-3"
+        },
+        {
+          "title": "独立增加一条先失败的检查",
+          "html": "<ol><li>新建 <code>boundary.json</code>，从 <code>sample.json</code> 复制字段结构，自己选 ID 和上限。让目录至少包含四类记录：第一条合格记录恰好等于上限，一条更短的未读记录，一条等于上限但已读的记录，以及一条超过上限的未读记录。展示上限设为 1。先用纸笔写出匹配总数与首条 ID。</li><li>用 <code>python3 -B catalog.py --data boundary.json --max-minutes 15 --limit 1</code> 跑新目录。若选了别的分钟上限，替换命令中的 <code>15</code>。把同一份输入放进 <code>check_exercise.py</code> 的新测试，直接断言总数和首条 ID。用实际失败说明它抓住了哪个错误。</li><li>在 <code>build_result</code> 处查看截取前的列表，再跟进 <code>select_readings</code> 的条件，解释为何边界记录消失。只改第一次偏离需求的规则。不要改变排序、试图用展示数补偿匹配数，或把断言改成起始版的输出。</li><li>重跑原有检查和新检查，再用同一个目录把展示上限设为 2。匹配总数应保持 2，第二条合格记录现在也应出现。若新检查在修复前就通过，先确认自己运行了新增方法（方法名应以 <code>test_</code> 开头），再核对输入中是否真的有未读记录落在等号上。</li></ol>\n<div class=\"table-scroll\" tabindex=\"0\"><table><thead><tr><th scope=\"col\">用时</th><th scope=\"col\">动作</th><th scope=\"col\">留下的证据</th></tr></thead><tbody><tr><td>10 分钟</td><td>手算原目录，跑原有四项检查。</td><td>预期与实际</td></tr><tr><td>15 分钟</td><td>构造新目录，先写预期，再跑一条会失败的检查。</td><td>新输入、断言和失败输出</td></tr><tr><td>25 分钟</td><td>追到匹配函数，修改条件，用同一份输入重跑。</td><td>定位行、最小差异、修改后输出</td></tr><tr><td>10 分钟</td><td>改展示上限，回答下列问题。</td><td>两次输出与解释</td></tr></tbody></table></div>\n<p>验收看三件事：同一条新检查在修复前失败、修复后通过；原有四项仍通过；改变展示上限只改变展示列表。修改前后使用相同的输入和断言，结果才可以直接比较。</p>",
+          "text": "\n1. 新建 `boundary.json`，从 `sample.json` 复制字段结构，自己选 ID 和上限。让目录至少包含四类记录：第一条合格记录恰好等于上限，一条更短的未读记录，一条等于上限但已读的记录，以及一条超过上限的未读记录。展示上限设为 1。先用纸笔写出匹配总数与首条 ID。\n2. 用 `python3 -B catalog.py --data boundary.json --max-minutes 15 --limit 1` 跑新目录。若选了别的分钟上限，替换命令中的 `15`。把同一份输入放进 `check_exercise.py` 的新测试，直接断言总数和首条 ID。用实际失败说明它抓住了哪个错误。\n3. 在 `build_result` 处查看截取前的列表，再跟进 `select_readings` 的条件，解释为何边界记录消失。只改第一次偏离需求的规则。不要改变排序、试图用展示数补偿匹配数，或把断言改成起始版的输出。\n4. 重跑原有检查和新检查，再用同一个目录把展示上限设为 2。匹配总数应保持 2，第二条合格记录现在也应出现。若新检查在修复前就通过，先确认自己运行了新增方法（方法名应以 `test_` 开头），再核对输入中是否真的有未读记录落在等号上。\n\n| 用时 | 动作 | 留下的证据 |\n| --- | --- | --- |\n| 10 分钟 | 手算原目录，跑原有四项检查。 | 预期与实际 |\n| 15 分钟 | 构造新目录，先写预期，再跑一条会失败的检查。 | 新输入、断言和失败输出 |\n| 25 分钟 | 追到匹配函数，修改条件，用同一份输入重跑。 | 定位行、最小差异、修改后输出 |\n| 10 分钟 | 改展示上限，回答下列问题。 | 两次输出与解释 |\n\n验收看三件事：同一条新检查在修复前失败、修复后通过；原有四项仍通过；改变展示上限只改变展示列表。修改前后使用相同的输入和断言，结果才可以直接比较。\n",
+          "id": "section-4"
+        },
+        {
+          "title": "用三个问题检查理解",
+          "html": "<ol><li>假如只加入一条恰好 15 分钟但已读的记录，能否暴露这次错误？哪条规则先决定了它的去留？</li><li>如果把截取提前到筛选之前，即使修好分钟条件也会有哪些输入出错？写出三条记录和一个展示上限。</li><li>有人只给你看修复后全绿的截图，你还需要看什么，才能判断新测试确实抓住了旧行为？</li></ol>",
+          "text": "\n1. 假如只加入一条恰好 15 分钟但已读的记录，能否暴露这次错误？哪条规则先决定了它的去留？\n2. 如果把截取提前到筛选之前，即使修好分钟条件也会有哪些输入出错？写出三条记录和一个展示上限。\n3. 有人只给你看修复后全绿的截图，你还需要看什么，才能判断新测试确实抓住了旧行为？\n",
+          "id": "section-5"
+        },
+        {
+          "title": "有第二小时再做",
+          "html": "<ul><li>25 分钟：设计一个能区分「保持输入顺序」与「按用时排序」的用例。把同一份输入交给两种实现，提前写下首条应是谁，并说明改排序会影响哪个使用场景。</li><li>35 分钟：在临时目录写一个子进程检查，验证同一份 JSON 经过实际 CLI 后仍得到预期的退出码和结果。再用错误参数测试入口，说明这两项能补充哪些证据，以及为何它们无法代替手算需求。</li></ul>",
+          "text": "\n- 25 分钟：设计一个能区分「保持输入顺序」与「按用时排序」的用例。把同一份输入交给两种实现，提前写下首条应是谁，并说明改排序会影响哪个使用场景。\n- 35 分钟：在临时目录写一个子进程检查，验证同一份 JSON 经过实际 CLI 后仍得到预期的退出码和结果。再用错误参数测试入口，说明这两项能补充哪些证据，以及为何它们无法代替手算需求。\n",
+          "id": "section-6"
+        },
+        {
+          "title": "参考资料",
+          "html": "<ul><li><a href=\"https://docs.python.org/3.9/reference/expressions.html#value-comparisons\" target=\"_blank\" rel=\"noopener noreferrer\">Python 3.9：比较运算</a>。对照小于与小于等于的语义；读完后用边界输入验证自己的判断。</li><li><a href=\"https://docs.python.org/3.9/library/unittest.html\" target=\"_blank\" rel=\"noopener noreferrer\">Python 3.9：unittest</a>。查 <code>assertEqual</code> 和 <code>test_</code> 方法的运行方式。这里需要断言整个结果，以免只检查总数而漏掉展示顺序。</li></ul>",
+          "text": "\n- [Python 3.9：比较运算](https://docs.python.org/3.9/reference/expressions.html#value-comparisons)。对照小于与小于等于的语义；读完后用边界输入验证自己的判断。\n- [Python 3.9：unittest](https://docs.python.org/3.9/library/unittest.html)。查 `assertEqual` 和 `test_` 方法的运行方式。这里需要断言整个结果，以免只检查总数而漏掉展示顺序。\n",
+          "id": "section-7"
+        },
+        {
+          "title": "示例验证",
+          "html": "<p>用 Python 3.9.6 运行起始版，原有四项检查通过。额外构造的一条边界检查在起始版失败，在临时参考改动中与原有四项一同通过。练习包保留起始版，供你自己写新输入和断言。</p>",
+          "text": "\n用 Python 3.9.6 运行起始版，原有四项检查通过。额外构造的一条边界检查在起始版失败，在临时参考改动中与原有四项一同通过。练习包保留起始版，供你自己写新输入和断言。\n",
+          "id": "section-8"
+        },
+        {
+          "title": "交回哪些证据",
+          "html": "<p>请提交新目录、修改前后的同一条断言结果、最小代码差异，以及你在 IDE 里查到的第一个异常值。用一句话说明下一次你想先练「写清规则」「定位」还是「设计反例」。这个选择和实际证据会一起用于下一周的复习安排。</p>",
+          "text": "\n请提交新目录、修改前后的同一条断言结果、最小代码差异，以及你在 IDE 里查到的第一个异常值。用一句话说明下一次你想先练「写清规则」「定位」还是「设计反例」。这个选择和实际证据会一起用于下一周的复习安排。",
+          "id": "section-9"
+        }
+      ],
+      "files": [
+        {
+          "name": "catalog.py",
+          "href": "materials/2026-12-09/starter/catalog.py",
+          "preview": false
+        },
+        {
+          "name": "check_exercise.py",
+          "href": "materials/2026-12-09/starter/check_exercise.py",
+          "preview": false
+        },
+        {
+          "name": "sample.json",
+          "href": "materials/2026-12-09/starter/sample.json",
+          "preview": false
+        },
+        {
+          "name": "worksheet.md",
+          "href": "materials/2026-12-09/starter/worksheet.md",
+          "preview": false
+        }
+      ],
+      "markdown_url": "materials/2026-12-09/lesson.md",
+      "download_url": "materials/2026-12-09-exercise.zip"
     }
   ],
   "stages": [
@@ -4094,6 +4208,22 @@ window.LEARNING_DATA = {
       "lesson_date": "2026-12-08",
       "track": "全栈工程",
       "type": "原始资料"
+    },
+    {
+      "title": "Python 3.9：比较运算",
+      "url": "https://docs.python.org/3.9/reference/expressions.html#value-comparisons",
+      "description": "核对小于和小于等于的边界。",
+      "lesson_date": "2026-12-09",
+      "track": "综合复习",
+      "type": "官方资料"
+    },
+    {
+      "title": "Python 3.9：unittest",
+      "url": "https://docs.python.org/3.9/library/unittest.html",
+      "description": "查测试方法的命名和整份结果的比较。",
+      "lesson_date": "2026-12-09",
+      "track": "综合复习",
+      "type": "官方资料"
     }
   ],
   "sources": [
